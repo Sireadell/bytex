@@ -929,7 +929,9 @@ public sealed class SimulatedExchange : IMatchingEngineHost
 
     public void OnUpdated(Order order, Quantity quantity, Price? price, Price? triggerPrice, UnixNanos ts)
     {
-        bool changed = Reserve(order, quantity, price);
+        // What is already filled has been paid for: the hold covers only what the changed order can still fill.
+        Quantity working = order.FilledQuantity.Value > 0m ? _instruments[order.MarketKey].MakeQuantity(quantity.Value - order.FilledQuantity.Value) : quantity;
+        bool changed = Reserve(order, working, price);
         Client.RaiseUpdated(order, quantity, price, triggerPrice, ts);
         PublishHolds(changed, ts);
     }
@@ -944,11 +946,25 @@ public sealed class SimulatedExchange : IMatchingEngineHost
         Money commission = _feeModel.Commission(instrument, order, lastQty, lastPx, liquiditySide);
         TradeId tradeId = NextTradeId();
 
+        // A part fill leaves the rest of the order working, as at a real venue: it can still fill, be cancelled or be
+        // changed, so the venue keeps it and holds only what the rest still needs. Only the fill that completes the
+        // order takes it off the venue's books (#720).
+        decimal leavesAfter = order.LeavesQuantity.Value - lastQty.Value;
+        bool whole = leavesAfter <= 0m;
+
         // The reservation gives way to the real movement the fill makes.
         Release(order);
 
         ApplyFillToAccount(instrument, order, lastQty, lastPx, commission);
-        _orders.Remove(order.ClientOrderId);
+        if (whole)
+        {
+            _orders.Remove(order.ClientOrderId);
+        }
+        else
+        {
+            Reserve(order, instrument.MakeQuantity(leavesAfter));
+        }
+
         Client.RaiseFilled(order, tradeId, lastQty, lastPx, commission, liquiditySide, ts);
         Client.RaiseAccountState(BuildBalances(), _config.AccountType == AccountType.Margin ? BuildMargins() : [], reported: true, ts);
 
