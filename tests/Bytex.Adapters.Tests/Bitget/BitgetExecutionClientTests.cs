@@ -718,6 +718,50 @@ public sealed class BitgetExecutionClientTests
         Assert.Equal(2, rig.Sink.AllOrderEvents.Count(e => e is OrderFilled));
     }
 
+    [Fact]
+    public async Task Both_legs_of_a_self_trade_are_booked_although_they_share_the_trade_id()
+    {
+        // When two of the account's own orders match each other, the venue reports one trade with one trade id on
+        // both orders. Each order still filled, so each gets its fill: only the same fill on the same order is a repeat.
+        await using Rig rig = await new Rig().ConnectAsync();
+        LimitOrder buy = rig.Orders.Limit(rig.Instrument, OrderSide.Buy, rig.Qty(0.01m), rig.At(50000m));
+        LimitOrder sell = rig.Orders.Limit(rig.Instrument, OrderSide.Sell, rig.Qty(0.01m), rig.At(50000m));
+        LimitOrder marker = rig.Orders.Limit(rig.Instrument, OrderSide.Buy, rig.Qty(0.01m), rig.At(40000m));
+        foreach (LimitOrder order in new[] { buy, sell, marker })
+        {
+            await rig.SubmitAsync(order);
+            Assert.IsType<OrderSubmitted>(await rig.Sink.NextOrderEventAsync());
+        }
+
+        await rig.Session.SendTextAsync(SelfTradeLeg(buy.ClientOrderId.Value, "1", "buy", "maker"));
+        await rig.Session.SendTextAsync(SelfTradeLeg(sell.ClientOrderId.Value, "2", "sell", "taker"));
+
+        // A later message on the same socket, so both legs have been read once it is through.
+        await rig.Session.SendTextAsync($$"""
+            {"action":"snapshot","arg":{"instType":"SPOT","channel":"orders","instId":"default"},
+             "data":[{"instId":"BTCUSDT","orderId":"3","clientOid":"{{marker.ClientOrderId.Value}}","price":"40000",
+                      "size":"0.01","orderType":"limit","force":"gtc","side":"buy","status":"cancelled",
+                      "cTime":"1790358274804","uTime":"1790358275000"}],"ts":1790358275000}
+            """);
+        List<OrderFilled> fills = [];
+        for (OrderEvent e = await rig.Sink.NextOrderEventAsync(); e is not OrderCanceled; e = await rig.Sink.NextOrderEventAsync())
+        {
+            fills.Add(Assert.IsType<OrderFilled>(e));
+        }
+
+        Assert.Equal([buy.ClientOrderId, sell.ClientOrderId], fills.Select(f => f.ClientOrderId));
+        Assert.Equal(OrderSide.Sell, fills[1].OrderSide);
+        Assert.Equal(0.01m, fills[1].LastQty.Value);
+    }
+
+    private static string SelfTradeLeg(string clientOid, string orderId, string side, string scope) => $$"""
+        {"action":"snapshot","arg":{"instType":"SPOT","channel":"orders","instId":"default"},
+         "data":[{"instId":"BTCUSDT","orderId":"{{orderId}}","clientOid":"{{clientOid}}","price":"50000","size":"0.01",
+                  "orderType":"limit","force":"gtc","side":"{{side}}","status":"filled","fillPrice":"50000",
+                  "tradeId":"t-self","baseVolume":"0.01","fillFee":"-0.05","fillFeeCoin":"USDT",
+                  "tradeScope":"{{scope}}","cTime":"1790358274804","uTime":"1790358274900"}],"ts":1790358274900}
+        """;
+
     [Theory]
     [InlineData("cancelled")]
     [InlineData("canceled")]

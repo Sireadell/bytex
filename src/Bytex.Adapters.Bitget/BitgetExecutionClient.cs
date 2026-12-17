@@ -429,7 +429,8 @@ public sealed class BitgetExecutionClient : ExecutionClientBase
         {
             lock (_gate)
             {
-                if (!_seenTrades.Add(tradeId))
+                // Per order: when two of the account's own orders match each other, both carry the one trade id.
+                if (!_seenTrades.Add(venueOrderId.Value + ":" + tradeId))
                 {
                     return;
                 }
