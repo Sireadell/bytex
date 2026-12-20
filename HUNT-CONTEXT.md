@@ -1,0 +1,41 @@
+# ByteX bug hunt: context for a new session (Dec 20, 2026)
+
+Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) for the DoraHacks "Bytex Open-Source Trading Engine Hackathon" (entries close Thu 7 Jan 2027, 12:59 AM Lagos). Each bug = one GitHub issue with a failing test and the real failure output, plus one fix PR ("Closes #N"), posted as GitHub user Sireadell. Quality over count: maintainers count each underlying bug once and group repeats.
+
+## Current state
+- Upstream main = 1aa9c57 (Engine 1.0.1, released Dec 19). Maintainers fixed 843 of 864 reports themselves and left the issues OPEN. ACKNOWLEDGMENTS.md credits Sireadell.
+- Sireadell has posted ~140 issues and ~140 PRs. Newest: #2784-#2793 (Dec 20). Nobody has bounty-accepted or spam labels yet.
+- Fork: https://github.com/Sireadell/bytex. Fix branches are named sireadell-<slug>. This branch (sireadell-drafts) holds the drafts files.
+
+## Rules (from the user)
+- Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
+- Test first: it must FAIL on main; then the fix; the whole test project stays green. Put the real failure message in the issue.
+- Before writing up, search ALL open and closed issues and PRs from everyone, with 3+ keyword sets (class, method, symptom). Search again right before posting. Drop anything already reported, fixed or not, even partly.
+- Do not repeat a pattern Sireadell already filed for another venue/component (flat position not reported, self-trade dedup, expired-vs-canceled, candle price basis, same-millisecond trade order, month bars = 30 days, week grid anchor, phase re-entry state, partly filled amend, first-page-only reports).
+- Show the user each batch as a short list and wait for their one-word "post" before anything goes public. Never ask for their GitHub password or token. Leave issue #720 alone. Don't remind them about submitting on DoraHacks. Keep replies short.
+
+## Commit / issue / PR format
+- Branch sireadell-<slug> from upstream main. Commit author: Sireadell <Sireadell@users.noreply.github.com>. Message: `fix(<area>): <what>` / blank / 2-4 lines why / blank / `Fixes #ISSUE` / blank / `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Issue: plain specific title; what happens, file:line on main, expected vs actual with an independent derivation, test name, failure output in a ```text block, under ~250 words. Name related-but-different issues.
+- PR: follow .github/pull_request_template.md (What and why with Closes #N, Tests, Checklist).
+- Posting per bug: gh issue create -> amend commit "Fixes #ISSUE" to "Fixes #N" -> git push --force-with-lease -> gh pr create --repo BYTEX-TRADE/bytex --head Sireadell:sireadell-<slug> with "Closes #N". About 1 minute apart. No comments on anyone's posts.
+
+## Already hunted on 1.0.1 (rounds 16-17, Dec 20)
+- Found and posted: Binance cancel-replace cancel loss, OrderPolicy max position on reversal, SinceHigh drawdown start, Paper checkpoint hedge legs, Paper checkpoint emulated orders, candle-close slippage weighting, Currency.Register vs built-ins, tiered sizing adds, control-channel limits payload, Cache.MergeHistory duplicates, TimeBarAggregator quiet last minute, closePositionsAtEnd with latency, Gate spot empty-side quote.
+- Came back clean: vault archive / ArchiveSnapshot, Kraken and KuCoin changed code, S3/Redis/Postgres/KeyValueCacheDatabase/ObjectStore/MarketArchive changes, OrderCoordinator changes.
+- Held, not posted: quote-quantity-estimate (report column for quote-sized orders, low impact), historical-week-grid (repeats Sireadell's #1800 pattern), delay-phase-reentry, schema-unknown-node-params.
+- Sireadell's #2573 and #2575 looked unfixed in 1.0.1 by code reading (not refiled).
+
+## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
+
+## Where to look next (1.0.1 changes not yet checked)
+Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half-applied fixes, a fix in one path but not its twin):
+- src/Bytex.Documents/Runtime/DocumentStrategy.cs and Catalog/Types/FlowNodes.cs, ConditionNodes.cs changes
+- src/Bytex.Backtest/BacktestNode.cs, VaultHistoricalExecution.cs, OrderMatchingEngine.cs parts not about slippage
+- src/Bytex.Live/Sandbox/SandboxExecutionClient.cs parts not about checkpoints (executable book/quote liquidity)
+- src/Bytex.Adapters.Bitget and Hyperliquid execution changes, Gate futures/delivery changes
+- src/Bytex.Core/Model/Orders, Positions, Accounts changes (securities balance snapshot)
+- src/Bytex.Cli/Program.cs and SnapshotCommands.cs
+
+## Saving usage
+3-4 parallel helpers per round, each in its own copy of the repo and its own area, each stopping at its first solid bug or ~45 minutes. Run only the one test project needed while iterating; the full project once per fix.
