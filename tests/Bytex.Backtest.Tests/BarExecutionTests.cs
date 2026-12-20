@@ -87,6 +87,28 @@ public sealed class BarExecutionTests
         Assert.Throws<InvalidOperationException>(() => order.SetSizingReferencePrice(106m));
     }
 
+    [Fact]
+    public void Quote_sized_order_reports_its_quote_budget_as_the_estimate()
+    {
+        using SimHarness sim = SimHarness.Spot();
+        MarketOrder? order = null;
+        sim.Quote(1000, 100m, 100m, size: 100m)
+            .At(1500, s =>
+            {
+                // A 1 000 USDT budget, sized at 100: the estimate is the 1 000 USDT the order asks to spend.
+                order = s.Orders.Market(sim.Id, OrderSide.Buy, sim.Qty(1000m), quoteQuantity: true);
+                order.SetSizingReferencePrice(100m);
+                s.Submit(order);
+            })
+            .Quote(2000, 100m, 100m)
+            .Run();
+
+        OrderReportRow row = Assert.Single(sim.Engine.GetResult().Orders);
+        Assert.Equal(10m, row.FilledQuantity.Value);
+        Assert.Equal(new Money(1000m, Currencies.USDT), row.ExecutedQuoteNotional);
+        Assert.Equal(new Money(1000m, Currencies.USDT), row.EstimatedQuoteNotional);
+    }
+
     [Theory]
     [InlineData(99.00, 99.50)] // low trades through the limit
     [InlineData(99.50, 99.50)] // low only touches it; the default fill model fills on touch

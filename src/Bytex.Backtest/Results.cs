@@ -643,9 +643,10 @@ public sealed record OrderReportRow(
         }
 
         decimal? reference = o.InitEvent.SizingReferencePrice;
-        Money? estimate = reference is > 0m
-            ? instrument.NotionalValue(o.InitEvent.Quantity, new Price(reference.Value, Core.Model.Primitives.Price.MaxPrecision), useQuoteForInverse: true)
-            : null;
+        // A quote-sized order's quantity is already its quote value.
+        Money? estimate = reference is not > 0m ? null
+            : o.IsQuoteQuantity ? new Money(o.InitEvent.Quantity.Value, instrument.QuoteCurrency)
+            : instrument.NotionalValue(o.InitEvent.Quantity, new Price(reference.Value, Core.Model.Primitives.Price.MaxPrecision), useQuoteForInverse: true);
         decimal executed = o.Events.OfType<OrderFilled>().Sum(f =>
             instrument.NotionalValue(f.LastQty, f.LastPx, useQuoteForInverse: true).Amount);
         Currency quote = instrument.QuoteCurrency;
