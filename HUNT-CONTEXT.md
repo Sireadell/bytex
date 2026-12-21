@@ -26,6 +26,9 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Held, not posted: quote-quantity-estimate (report column for quote-sized orders, low impact), historical-week-grid (repeats Sireadell's #1800 pattern), delay-phase-reentry, schema-unknown-node-params.
 - Sireadell's #2573 and #2575 looked unfixed in 1.0.1 by code reading (not refiled).
 
+- Round 18 (Dec 20): 4 found, drafts in NEXT-18-BUGS.md, branches pushed, NOT yet posted: flow.gate turns pulses into levels, dormant trailing stop restore throws in PutBack, quote-only sandbox ignores cached quote at connect, depth snapshot short of price zeroes queue ahead (L2 twin of #1262).
+- Round 18 came back clean: Core Account securities snapshot and leverage checks, cash multiplier, margin models, Position fill/flip maths, Order transitions and reversal replay, CLI SnapshotCommands and Program.cs changes, BacktestNode chunking and output dedup, VaultHistoricalExecution.
+
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
 ## Where to look next (1.0.1 changes not yet checked)
