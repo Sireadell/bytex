@@ -48,6 +48,7 @@ Nothing waiting. Rounds 18-22 were posted on Dec 21 (see Already hunted).
 - Posted Dec 21, round 20: node-start-ignores-loadstate #3020/#3021, view-working-orders #3022/#3023.
 - Posted Dec 21, round 21: quote-sized-max-position #3026/#3027, bybit-order-history-week #3030/#3031, information-bars-source-bars #3032/#3033, liquidation-exit-reason #3036/#3038.
 - Posted Dec 21, round 22: reset-module-timers #3042/#3043, binance-stp-decrement #3046/#3047. Still held: cancel-held-exit, databento-shared-sequence.
+- Posted Dec 21 (NEXT-2H-BUGS.md): cancelled-timer-same-instant #3062/#3063 (may need a small rebase with #3043), tardis-newest-limit #3064/#3065.
 
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
