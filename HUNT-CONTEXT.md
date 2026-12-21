@@ -32,6 +32,9 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Round 19 (Dec 21): 3 found, drafts in NEXT-19-BUGS.md, branches pushed, NOT yet posted: act.close sends a second close while the first is working, Hyperliquid market order stays Initialized when its book read fails, Bitget spot old-leg fill confirms an amend. Held: gate-fractional-position (futures position report drops fractional contracts; #1850 partly covers ToQuantity).
 - Round 19 came back clean: Hyperliquid price rounding, signing, status mapping, trade dedup, fill paging, candles, funding; Documents DCA/grid/ladder Completed, sizing ceilings, risk.exit CoverResidual/Reprice/Resize, dailyLoss rollover, cooldown persistence, level-node restore guards.
 
+- Round 20 (Dec 21): 2 found, drafts in NEXT-20-BUGS.md, branches pushed, NOT yet posted: node start ignores tradingRuntime.loadState=false, control view omits Submitted/Emulated orders (twin of #827).
+- Round 20 came back clean: Live Network (WebSocketClient, HttpClientWrapper, RateLimiter, VenueClock), NodeStore, Bitget data/history/instruments/funding, Gate spot candles/depth/trades/execution. Seen, weak or repeats: BitgetHistory start-boundary bar (#214), other exchanges retrying order POSTs (repeats #1015/#1027), OnLoad throw stops node start (twin of #979).
+
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
 ## Where to look next (1.0.1 changes not yet checked)
