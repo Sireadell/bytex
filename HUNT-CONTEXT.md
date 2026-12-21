@@ -12,6 +12,7 @@ User said Dec 21: none of these have been posted; keep track and keep hunting. P
 - Round 18, NEXT-18-BUGS.md: sireadell-gated-pulses, sireadell-restore-dormant-trailing-stop, sireadell-sandbox-cached-quote, sireadell-depth-snapshot-queue
 - Round 19, NEXT-19-BUGS.md: sireadell-close-in-flight, sireadell-hyperliquid-market-book-read, sireadell-bitget-spot-amend-old-leg-fill (held, do not post: sireadell-gate-fractional-position)
 - Round 20, NEXT-20-BUGS.md: sireadell-node-start-ignores-loadstate, sireadell-view-working-orders
+- Round 21, NEXT-21-BUGS.md: sireadell-quote-sized-max-position, sireadell-bybit-order-history-week, sireadell-information-bars-source-bars, sireadell-liquidation-exit-reason
 When a batch is posted, move its line to "Already hunted" with the issue/PR numbers.
 
 ## Rules (from the user)
@@ -41,6 +42,8 @@ When a batch is posted, move its line to "Already hunted" with the issue/PR numb
 
 - Round 20 (Dec 21): 2 found, drafts in NEXT-20-BUGS.md, branches pushed, NOT yet posted: node start ignores tradingRuntime.loadState=false, control view omits Submitted/Emulated orders (twin of #827).
 - Round 20 came back clean: Live Network (WebSocketClient, HttpClientWrapper, RateLimiter, VenueClock), NodeStore, Bitget data/history/instruments/funding, Gate spot candles/depth/trades/execution. Seen, weak or repeats: BitgetHistory start-boundary bar (#214), other exchanges retrying order POSTs (repeats #1015/#1027), OnLoad throw stops node start (twin of #979).
+
+- Round 21 came back clean: TwapSchedule slicing, OrderSchedule, OrderFactory id reservation and brackets, SpotSellable, volume/value bar split, Tearsheet and Results statistics, OCO shared holds, SubmitList/CancelAll/MassStatus, PaperShutdown, HistoricalExecution/Inputs. Seen but skipped: OrderPolicy modify gaps (#2861, #942), rate window edge off-by-one.
 
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
