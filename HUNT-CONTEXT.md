@@ -29,6 +29,9 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Round 18 (Dec 20): 4 found, drafts in NEXT-18-BUGS.md, branches pushed, NOT yet posted: flow.gate turns pulses into levels, dormant trailing stop restore throws in PutBack, quote-only sandbox ignores cached quote at connect, depth snapshot short of price zeroes queue ahead (L2 twin of #1262).
 - Round 18 came back clean: Core Account securities snapshot and leverage checks, cash multiplier, margin models, Position fill/flip maths, Order transitions and reversal replay, CLI SnapshotCommands and Program.cs changes, BacktestNode chunking and output dedup, VaultHistoricalExecution.
 
+- Round 19 (Dec 21): 3 found, drafts in NEXT-19-BUGS.md, branches pushed, NOT yet posted: act.close sends a second close while the first is working, Hyperliquid market order stays Initialized when its book read fails, Bitget spot old-leg fill confirms an amend. Held: gate-fractional-position (futures position report drops fractional contracts; #1850 partly covers ToQuantity).
+- Round 19 came back clean: Hyperliquid price rounding, signing, status mapping, trade dedup, fill paging, candles, funding; Documents DCA/grid/ladder Completed, sizing ceilings, risk.exit CoverResidual/Reprice/Resize, dailyLoss rollover, cooldown persistence, level-node restore guards.
+
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
 ## Where to look next (1.0.1 changes not yet checked)
