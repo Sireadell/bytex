@@ -7,6 +7,13 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Sireadell has posted ~140 issues and ~140 PRs. Newest: #2784-#2793 (Dec 20). Nobody has bounty-accepted or spam labels yet.
 - Fork: https://github.com/Sireadell/bytex. Fix branches are named sireadell-<slug>. This branch (sireadell-drafts) holds the drafts files.
 
+## UNPOSTED BATCHES (keep this list current; nothing below is on BYTEX-TRADE yet)
+User said Dec 21: none of these have been posted; keep track and keep hunting. Post from the user's own Claude Code session, one drafts file at a time, oldest first.
+- Round 18, NEXT-18-BUGS.md: sireadell-gated-pulses, sireadell-restore-dormant-trailing-stop, sireadell-sandbox-cached-quote, sireadell-depth-snapshot-queue
+- Round 19, NEXT-19-BUGS.md: sireadell-close-in-flight, sireadell-hyperliquid-market-book-read, sireadell-bitget-spot-amend-old-leg-fill (held, do not post: sireadell-gate-fractional-position)
+- Round 20, NEXT-20-BUGS.md: sireadell-node-start-ignores-loadstate, sireadell-view-working-orders
+When a batch is posted, move its line to "Already hunted" with the issue/PR numbers.
+
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
 - Test first: it must FAIL on main; then the fix; the whole test project stays green. Put the real failure message in the issue.
