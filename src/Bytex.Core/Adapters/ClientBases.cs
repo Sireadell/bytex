@@ -212,6 +212,10 @@ public abstract class ExecutionClientBase : Component, IExecutionClient
 
     internal bool HasHeldChildren(ClientOrderId parent) => _heldChildren.ContainsKey(parent);
 
+    internal bool IsHeld(Order child) =>
+        child.ParentOrderId is { } parent && _heldChildren.TryGetValue(parent, out SubmitOrderList? list) &&
+        list.OrderList.Orders.Contains(child);
+
     internal void RestoreHeldChildren(Order entry, OrderList list, PositionId? positionId)
     {
         if (entry.ModuleHostId == ModuleHostId && list.Orders.Any(o => o.ParentOrderId == entry.ClientOrderId && o.Status == OrderStatus.Initialized))

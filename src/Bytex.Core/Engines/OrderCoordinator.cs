@@ -502,7 +502,7 @@ public sealed class OrderCoordinator : Component, IExecutionClientSink
             return false;
         }
 
-        if (order.IsActiveLocal && !_routed.Contains(order.ClientOrderId))
+        if (order.IsActiveLocal && (!_routed.Contains(order.ClientOrderId) || HeldForEntry(order)))
         {
             Process(new OrderCanceled(order.ModuleHostId, order.StrategyId, order.MarketKey, order.ClientOrderId, order.VenueOrderId, order.AccountId, Guid.NewGuid(), Clock.Timestamp, Clock.Timestamp));
             return false;
@@ -536,7 +536,7 @@ public sealed class OrderCoordinator : Component, IExecutionClientSink
     {
         foreach (Order order in _cache.Orders(marketKey: command.MarketKey, strategyId: command.StrategyId, side: command.OrderSide))
         {
-            if (order.IsActiveLocal && !_routed.Contains(order.ClientOrderId))
+            if (order.IsActiveLocal && (!_routed.Contains(order.ClientOrderId) || HeldForEntry(order)))
             {
                 Process(new OrderCanceled(order.ModuleHostId, order.StrategyId, order.MarketKey, order.ClientOrderId, order.VenueOrderId, order.AccountId, Guid.NewGuid(), Clock.Timestamp, Clock.Timestamp));
             }
@@ -544,6 +544,11 @@ public sealed class OrderCoordinator : Component, IExecutionClientSink
 
         Route(command, (c, ct) => c.CancelAllOrdersAsync(command, ct));
     }
+
+    // A one-triggers-other exit is routed with its list but waits at the client
+    // until its entry fills. The venue has never seen it, so it is cancelled here.
+    private bool HeldForEntry(Order order) =>
+        order.Status == OrderStatus.Initialized && _clients.Values.OfType<ExecutionClientBase>().Any(c => c.IsHeld(order));
 
     // ----- Order emulation -----
 

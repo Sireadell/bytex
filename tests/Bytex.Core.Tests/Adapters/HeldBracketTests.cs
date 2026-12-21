@@ -347,4 +347,35 @@ public sealed class HeldBracketTests
         Assert.Equal(OrderStatus.Canceled, target.Status);
         Assert.Single(h.Client.Commands);
     }
+
+    [Fact]
+    public void An_exit_cancelled_while_it_waits_for_its_entry_never_reaches_the_venue()
+    {
+        // The exit is held at the client, so the venue has nothing to cancel. Cancelled here, it must stay out
+        // when the entry fills: a take-profit the strategy withdrew is not one it wants working.
+        ExecHarness h = new();
+        var (entry, stop, target) = Bracket();
+        h.Engine.Execute(Submit(List(entry, stop, target)));
+        h.Engine.Execute(new CancelOrder(TestIds.ModuleHost, TestIds.Strategy, TestIds.BtcUsdt, target.ClientOrderId, null, null, Guid.NewGuid(), TestOrders.T0));
+        h.Engine.Process(TestEvents.Accepted(entry, "V-B-ENTRY"));
+        h.Engine.Process(TestEvents.Filled(entry, "T1", "1.000", "50000.00"));
+
+        Assert.Equal([entry.ClientOrderId, stop.ClientOrderId], h.Client.Received<SubmitOrder>().Select(s => s.Order.ClientOrderId));
+        Assert.Empty(h.Client.Received<CancelOrder>());
+        Assert.Equal(OrderStatus.Canceled, target.Status);
+    }
+
+    [Fact]
+    public void Cancelling_all_sells_takes_the_held_exits_before_the_entry_fills()
+    {
+        ExecHarness h = new();
+        var (entry, stop, target) = Bracket();
+        h.Engine.Execute(Submit(List(entry, stop, target)));
+        h.Engine.Execute(new CancelAllOrders(TestIds.ModuleHost, TestIds.Strategy, TestIds.BtcUsdt, OrderSide.Sell, null, Guid.NewGuid(), TestOrders.T0));
+        h.Engine.Process(TestEvents.Accepted(entry, "V-B-ENTRY"));
+        h.Engine.Process(TestEvents.Filled(entry, "T1", "1.000", "50000.00"));
+
+        Assert.Equal([entry.ClientOrderId], h.Client.Received<SubmitOrder>().Select(s => s.Order.ClientOrderId));
+        Assert.Equal([OrderStatus.Canceled, OrderStatus.Canceled], new[] { stop.Status, target.Status });
+    }
 }
