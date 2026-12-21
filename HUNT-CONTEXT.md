@@ -8,13 +8,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Fork: https://github.com/Sireadell/bytex. Fix branches are named sireadell-<slug>. This branch (sireadell-drafts) holds the drafts files.
 
 ## UNPOSTED BATCHES (keep this list current; nothing below is on BYTEX-TRADE yet)
-User said Dec 21: none of these have been posted; keep track and keep hunting. Post from the user's own Claude Code session, one drafts file at a time, oldest first.
-- Round 18, NEXT-18-BUGS.md: sireadell-gated-pulses, sireadell-restore-dormant-trailing-stop, sireadell-sandbox-cached-quote, sireadell-depth-snapshot-queue
-- Round 19, NEXT-19-BUGS.md: sireadell-close-in-flight, sireadell-hyperliquid-market-book-read, sireadell-bitget-spot-amend-old-leg-fill (held, do not post: sireadell-gate-fractional-position)
-- Round 20, NEXT-20-BUGS.md: sireadell-node-start-ignores-loadstate, sireadell-view-working-orders
-- Round 21, NEXT-21-BUGS.md: sireadell-quote-sized-max-position, sireadell-bybit-order-history-week, sireadell-information-bars-source-bars, sireadell-liquidation-exit-reason
-- Round 22, NEXT-22-BUGS.md: sireadell-reset-module-timers, sireadell-binance-stp-decrement (held, do not post: sireadell-cancel-held-exit, sireadell-databento-shared-sequence)
-When a batch is posted, move its line to "Already hunted" with the issue/PR numbers.
+Nothing waiting. Rounds 18-22 were posted on Dec 21 (see Already hunted).
 
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
@@ -35,19 +29,25 @@ When a batch is posted, move its line to "Already hunted" with the issue/PR numb
 - Held, not posted: quote-quantity-estimate (report column for quote-sized orders, low impact), historical-week-grid (repeats Sireadell's #1800 pattern), delay-phase-reentry, schema-unknown-node-params.
 - Sireadell's #2573 and #2575 looked unfixed in 1.0.1 by code reading (not refiled).
 
-- Round 18 (Dec 20): 4 found, drafts in NEXT-18-BUGS.md, branches pushed, NOT yet posted: flow.gate turns pulses into levels, dormant trailing stop restore throws in PutBack, quote-only sandbox ignores cached quote at connect, depth snapshot short of price zeroes queue ahead (L2 twin of #1262).
+- Round 18 (Dec 20): 4 found, drafts in NEXT-18-BUGS.md, branches pushed, posted Dec 21: flow.gate turns pulses into levels, dormant trailing stop restore throws in PutBack, quote-only sandbox ignores cached quote at connect, depth snapshot short of price zeroes queue ahead (L2 twin of #1262).
 - Round 18 came back clean: Core Account securities snapshot and leverage checks, cash multiplier, margin models, Position fill/flip maths, Order transitions and reversal replay, CLI SnapshotCommands and Program.cs changes, BacktestNode chunking and output dedup, VaultHistoricalExecution.
 
-- Round 19 (Dec 21): 3 found, drafts in NEXT-19-BUGS.md, branches pushed, NOT yet posted: act.close sends a second close while the first is working, Hyperliquid market order stays Initialized when its book read fails, Bitget spot old-leg fill confirms an amend. Held: gate-fractional-position (futures position report drops fractional contracts; #1850 partly covers ToQuantity).
+- Round 19 (Dec 21): 3 found, drafts in NEXT-19-BUGS.md, branches pushed, posted Dec 21: act.close sends a second close while the first is working, Hyperliquid market order stays Initialized when its book read fails, Bitget spot old-leg fill confirms an amend. Held: gate-fractional-position (futures position report drops fractional contracts; #1850 partly covers ToQuantity).
 - Round 19 came back clean: Hyperliquid price rounding, signing, status mapping, trade dedup, fill paging, candles, funding; Documents DCA/grid/ladder Completed, sizing ceilings, risk.exit CoverResidual/Reprice/Resize, dailyLoss rollover, cooldown persistence, level-node restore guards.
 
-- Round 20 (Dec 21): 2 found, drafts in NEXT-20-BUGS.md, branches pushed, NOT yet posted: node start ignores tradingRuntime.loadState=false, control view omits Submitted/Emulated orders (twin of #827).
+- Round 20 (Dec 21): 2 found, drafts in NEXT-20-BUGS.md, branches pushed, posted Dec 21: node start ignores tradingRuntime.loadState=false, control view omits Submitted/Emulated orders (twin of #827).
 - Round 20 came back clean: Live Network (WebSocketClient, HttpClientWrapper, RateLimiter, VenueClock), NodeStore, Bitget data/history/instruments/funding, Gate spot candles/depth/trades/execution. Seen, weak or repeats: BitgetHistory start-boundary bar (#214), other exchanges retrying order POSTs (repeats #1015/#1027), OnLoad throw stops node start (twin of #979).
 
 - Round 21 came back clean: TwapSchedule slicing, OrderSchedule, OrderFactory id reservation and brackets, SpotSellable, volume/value bar split, Tearsheet and Results statistics, OCO shared holds, SubmitList/CancelAll/MassStatus, PaperShutdown, HistoricalExecution/Inputs. Seen but skipped: OrderPolicy modify gaps (#2861, #942), rate window edge off-by-one.
 
 - Round 22 came back clean: ClientBases hold/restore/release, emulated-order modify and release, list denial and routing, MarketDataService 1.0.1 diff (ref counts, snapshot timers, mark-price bars, resubscribe), ModuleHost, Strategy grouped cancels, OUO/OTO changes, RestoreGtdTimers, BinanceHistory paging, Binance data client subscriptions, Tardis scaling and book rebuild, Databento sentinels/206/paging. Weak leads not taken: Binance depth stream gap check (close to #843/#844), Tardis late rows around window start and midnight, Tardis limit with no start.
 - Hunting stopped Dec 21 at the user's request after round 22.
+
+- Posted Dec 21 (issue/PR), round 18: gated-pulses #3000/#3001, restore-dormant-trailing-stop #3004/#3005, sandbox-cached-quote #3008/#3009, depth-snapshot-queue #3010/#3011.
+- Posted Dec 21, round 19: hyperliquid-market-book-read #3014/#3015, bitget-spot-amend-old-leg-fill #3016/#3017. close-in-flight skipped (already reported as #2992/#2993). Still held: gate-fractional-position.
+- Posted Dec 21, round 20: node-start-ignores-loadstate #3020/#3021, view-working-orders #3022/#3023.
+- Posted Dec 21, round 21: quote-sized-max-position #3026/#3027, bybit-order-history-week #3030/#3031, information-bars-source-bars #3032/#3033, liquidation-exit-reason #3036/#3038.
+- Posted Dec 21, round 22: reset-module-timers #3042/#3043, binance-stp-decrement #3046/#3047. Still held: cancel-held-exit, databento-shared-sequence.
 
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
