@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Indicators
+
+- Add `WilliamsPercentR`, registered as `WILLR` with a `period` parameter (default 14). It reports the close's position inside the highest high and lowest low of the window, from -100 to 0. A flat window reports -50.
+
 ## [1.0.1]
 
 ### Engine and SDK
