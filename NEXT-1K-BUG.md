@@ -39,6 +39,8 @@ Expected: Filled
 Actual:   Rejected
 ```
 
+Related but different: the run report in #2738 notes many post-only rejections from act.grid re-arming entries after the range moved. This issue is about the take-profit exit of a level whose entry has already filled, which leaves the bought base unsold.
+
 ### PR
 
 ## What and why
