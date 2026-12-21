@@ -1368,6 +1368,13 @@ internal static class ActionNodes
         {
             _order.Refresh(Services);
             bool fire = Triggered(ctx);
+            if (fire && _order.IsWorking)
+            {
+                // The position stays open until the closing order fills; a second one would replace it here.
+                fire = false;
+                ctx.Emit("skip", "trigger ignored: the closing order is still working");
+            }
+
             if (fire)
             {
                 decimal net = Services.Cache.PositionsOpen(marketKey: Ctx.MarketKey, strategyId: Services.StrategyId).Sum(p => p.SignedQuantity);

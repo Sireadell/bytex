@@ -198,4 +198,20 @@ public sealed class LevelBoundaryTests
         h.Eval(restored, 4, Command());
         Assert.Equal(2, h.Orders.Count);
     }
+
+    [Fact]
+    public void Close_avoids_a_second_in_flight_close_and_reports_the_first_fill()
+    {
+        using NodeHarness h = Started();
+        h.Open(2m, 100m);
+        var node = h.Create("act.close");
+        h.Eval(node, 1, Command());
+        h.Eval(node, 2, new() { ["trigger"] = false });
+        h.Eval(node, 3, Command());
+        Order order = Assert.Single(h.Orders);
+        h.Execute(node, order, 2m, 101m);
+        var values = h.Eval(node, 4);
+        Assert.Equal(true, values["filled"]);
+        Assert.Equal(101m, values["fillPrice"]);
+    }
 }
