@@ -156,6 +156,34 @@ public sealed class DatabentoDataClientTests
     }
 
     [Fact]
+    public async Task Trades_from_one_venue_message_keep_distinct_trade_ids()
+    {
+        // One CME message carries a set of trade summaries and each becomes a trade record, so an order that sweeps
+        // two levels gives two trades with the message's one sequence number and one ts_event.
+        const string csv =
+            "ts_recv,ts_event,rtype,publisher_id,instrument_id,action,side,depth,price,size,flags,ts_in_delta,sequence\n" +
+            "1704067200500000000,1704067200000000000,0,1,42,T,B,0,4750250000000,3,0,0,1001\n" +
+            "1704067200500000000,1704067200000000000,0,1,42,T,B,0,4750500000000,2,128,0,1001\n" +
+            "1704067201500000000,1704067201000000000,0,1,42,T,A,0,4750500000000,1,128,0,1002\n";
+        await using LoopbackServer server = new(new Routes().On("POST", "/v0/timeseries.get_range", csv).Handle);
+        var (runtime, client) = Client(server);
+        using var owner = runtime;
+        try
+        {
+            IReadOnlyList<TradeTick> trades = await client.LoadTradesAsync(_instrument, "ESZ4", new UnixNanos(1), new UnixNanos(2));
+
+            Assert.Equal(3, trades.Count);
+            Assert.Equal(3, trades.Select(t => (t.EventTime, t.TradeId)).Distinct().Count());
+            Assert.Equal("1001", trades[0].TradeId.Value);
+            Assert.Equal("1002", trades[2].TradeId.Value);
+        }
+        finally
+        {
+            client.Dispose();
+        }
+    }
+
+    [Fact]
     public async Task A_side_this_vendor_could_not_determine_stays_undetermined()
     {
         // It writes N when it does not know. Resolving that into a buy would invent an aggressor, and anything

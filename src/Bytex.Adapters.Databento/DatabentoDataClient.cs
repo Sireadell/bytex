@@ -93,6 +93,10 @@ public sealed class DatabentoDataClient : DataClientBase
         Instrument instrument = RequireInstrument(marketKey);
         List<TradeTick> trades = new();
 
+        // The sequence is the venue MESSAGE's number, and one CME message carries every trade summary of a match, so
+        // a sweep across levels is several trades with one sequence and one ts_event. Later ones are numbered.
+        Dictionary<(UnixNanos EventTime, string Id), int> seen = new();
+
         await foreach (IReadOnlyDictionary<string, string> row in RowsAsync("trades", symbol, start, end, ct).ConfigureAwait(false))
         {
             if (Undefined(row, "price"))
@@ -101,13 +105,17 @@ public sealed class DatabentoDataClient : DataClientBase
             }
 
             UnixNanos ts = Nanos(row, "ts_recv");
+            UnixNanos eventTime = Nanos(row, "ts_event");
+            string id = row.TryGetValue("sequence", out string? sequence) && sequence.Length > 0 ? sequence : ts.Value.ToString(CultureInfo.InvariantCulture);
+            int occurrence = seen.TryGetValue((eventTime, id), out int count) ? count + 1 : 1;
+            seen[(eventTime, id)] = occurrence;
             trades.Add(new TradeTick(
                 instrument.Id,
                 instrument.MakePrice(Price(row, "price")),
                 instrument.MakeQuantity(Dec(Field(row, "size"))),
                 Side(row.TryGetValue("side", out string? side) ? side : null),
-                new TradeId(row.TryGetValue("sequence", out string? sequence) && sequence.Length > 0 ? sequence : ts.Value.ToString(CultureInfo.InvariantCulture)),
-                Nanos(row, "ts_event"),
+                new TradeId(occurrence == 1 ? id : FormattableString.Invariant($"{id}-{occurrence}")),
+                eventTime,
                 ts));
         }
 
