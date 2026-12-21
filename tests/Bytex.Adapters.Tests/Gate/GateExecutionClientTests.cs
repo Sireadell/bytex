@@ -758,6 +758,26 @@ public sealed class GateExecutionClientTests
     }
 
     [Fact]
+    public async Task A_position_report_keeps_a_fractional_contract_the_client_asked_for()
+    {
+        // The client asks for decimal sizes on every derivative request, so the venue answers 2.5 contracts of
+        // ETH_USDT (0.01 ETH each) as "2.5". That is 0.025 ETH; flooring it to whole contracts would report 0.02
+        // while the fills the same client reports for the position add up to 0.025.
+        await using Rig rig = await new Rig(GateProductType.Futures).ConnectAsync();
+        rig.Routes.On("GET", "/api/v4/futures/usdt/positions", """
+            [{"user":12345678,"contract":"ETH_USDT","size":"2.5","leverage":"10","entry_price":"2700","mode":"single"}]
+            """);
+
+        IReadOnlyList<PositionStatusReport> positions =
+            await rig.Client.GeneratePositionStatusReportsAsync(null, null, null, CancellationToken.None);
+
+        Assert.Equal("1", rig.Server.RequestsTo("/api/v4/futures/usdt/positions").Last().Header("X-Gate-Size-Decimal"));
+        PositionStatusReport eth = Assert.Single(positions);
+        Assert.Equal(PositionSide.Long, eth.PositionSide);
+        Assert.Equal(0.025m, eth.Quantity.Value);
+    }
+
+    [Fact]
     public async Task A_spot_account_has_no_position_to_report()
     {
         await using Rig rig = await new Rig(GateProductType.Spot).ConnectAsync();
