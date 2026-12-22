@@ -14,6 +14,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - NEXT-26-BUGS.md (round 26): oto-child-stale-margin-hold, hedged-rollover-legs, okx-trades-all, commission-rounds-notional-first.
 - NEXT-27-BUGS.md (round 27): net-exposure-negative-price, l1-book-snapshot-deltas, transition-on-inactive-node, schema-required-objects.
 - NEXT-28-BUGS.md (round 28): gtd-expiry-without-data, ladder-level-below-minimum.
+- NEXT-29-BUGS.md (round 29): fault-in-hook-stays-faulted, position-bars-held-warmup.
 - session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
 
 ## Rules (from the user)
@@ -88,3 +89,7 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Round 28 (Dec 22, on 9a6856b): 2 found, drafts in NEXT-28-BUGS.md, branches pushed: backtest GTD/DAY orders expire only when data arrives, act.ladder sends levels below the instrument minimum.
 - Round 28 came back clean: Core Model/Orders and Commands (quote-quantity LeavesQuantity is PR #2541), act.order/bracket/trail/moveStop/modify/cancel/scaleOut, Sizing modes, risk.maxPositions, TestClock ordering, BacktestEngine bounds, History() bounds, TimeBarAggregator stamping.
 - Yield is dropping (rounds 24-28: 5, 4, 4, 4, 2).
+
+- Round 29 (Dec 22, on 9a6856b): 2 found, drafts in NEXT-29-BUGS.md, branches pushed: Component.Fault() from a lifecycle hook is undone, data.position barsHeld counts warm-up bars for an adopted position.
+- Round 29 came back clean: backtest Models.cs (fees, fill model, latency), SimulationModule plumbing, BacktestBatch and BacktestSearch; MessageBus, Identifiers, TradingRuntime lifecycle; data.* nodes, ind.math/zscore, level.fib/pinned/prevBar/range, indicator warm-up lengths.
+- Dec 22: user made the hackathon TRACKS the priority over bug hunting. Bug hunting paused after round 29.
