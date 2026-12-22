@@ -8,14 +8,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Fork: https://github.com/Sireadell/bytex. Fix branches are named sireadell-<slug>. This branch (sireadell-drafts) holds the drafts files.
 
 ## UNPOSTED BATCHES (keep this list current; nothing below is on BYTEX-TRADE yet)
-- NEXT-2L-BUGS.md (round 23): session-open-window, bitget-overlapping-spot-amend.
-- NEXT-24-BUGS.md (round 24): session-tick-time, sandbox-mark-index-stops, held-oto-child-gtd-expiry, gate-internal-trades, gate-futures-fill-ms.
-- NEXT-25-BUGS.md (round 25): binance-usdm-algo-orders, bybit-option-reduce-only, query-order-answer-off-loop, hyperliquid-market-order-report.
-- NEXT-26-BUGS.md (round 26): oto-child-stale-margin-hold, hedged-rollover-legs, okx-trades-all, commission-rounds-notional-first.
-- NEXT-27-BUGS.md (round 27): net-exposure-negative-price, l1-book-snapshot-deltas, transition-on-inactive-node, schema-required-objects.
-- NEXT-28-BUGS.md (round 28): gtd-expiry-without-data, ladder-level-below-minimum.
-- NEXT-29-BUGS.md (round 29): fault-in-hook-stays-faulted, position-bars-held-warmup.
-- session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
+- None. Rounds 23 to 29 were posted Dec 22 (see "Already hunted").
 
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
@@ -56,6 +49,14 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Posted Dec 21, round 21: quote-sized-max-position #3026/#3027, bybit-order-history-week #3030/#3031, information-bars-source-bars #3032/#3033, liquidation-exit-reason #3036/#3038.
 - Posted Dec 21, round 22: reset-module-timers #3042/#3043, binance-stp-decrement #3046/#3047. Still held: cancel-held-exit, databento-shared-sequence.
 - Posted Dec 21 (NEXT-2H-BUGS.md): cancelled-timer-same-instant #3062/#3063 (may need a small rebase with #3043), tardis-newest-limit #3064/#3065.
+
+- Posted Dec 22, round 23: session-open-window #3451/#3452, bitget-overlapping-spot-amend #3454/#3455.
+- Posted Dec 22, round 24: session-tick-time #3456/#3457, sandbox-mark-index-stops #3458/#3459, held-oto-child-gtd-expiry #3461/#3462, gate-internal-trades #3463/#3464, gate-futures-fill-ms #3465/#3466.
+- Posted Dec 22, round 25: binance-usdm-algo-orders #3469/#3470, bybit-option-reduce-only #3471/#3472, query-order-answer-off-loop #3474/#3475, hyperliquid-market-order-report #3476/#3477.
+- Posted Dec 22, round 26: oto-child-stale-margin-hold #3479/#3480, hedged-rollover-legs #3481/#3482, okx-trades-all #3483/#3484, commission-rounds-notional-first #3485/#3486.
+- Posted Dec 22, round 27: net-exposure-negative-price #3487/#3488, l1-book-snapshot-deltas #3489/#3490, transition-on-inactive-node #3491/#3492, schema-required-objects #3493/#3494.
+- Posted Dec 22, round 28: gtd-expiry-without-data #3495/#3496, ladder-level-below-minimum #3497/#3498.
+- Posted Dec 22, round 29: fault-in-hook-stays-faulted #3499/#3500, position-bars-held-warmup #3501/#3502.
 
 ## Areas worn out (skip): indicators, caching, data archives and loaders, persistence stores, Kraken/KuCoin, OKX execution, strategy runtime.
 
