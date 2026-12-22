@@ -8,7 +8,9 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Fork: https://github.com/Sireadell/bytex. Fix branches are named sireadell-<slug>. This branch (sireadell-drafts) holds the drafts files.
 
 ## UNPOSTED BATCHES (keep this list current; nothing below is on BYTEX-TRADE yet)
-Nothing waiting. Rounds 18-22 were posted on Dec 21 (see Already hunted).
+- NEXT-2L-BUGS.md (round 23): session-open-window, bitget-overlapping-spot-amend.
+- NEXT-24-BUGS.md (round 24): session-tick-time, sandbox-mark-index-stops, held-oto-child-gtd-expiry, gate-internal-trades, gate-futures-fill-ms.
+- session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
 
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
@@ -63,3 +65,7 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 
 ## Saving usage
 3-4 parallel helpers per round, each in its own copy of the repo and its own area, each stopping at its first solid bug or ~45 minutes. Run only the one test project needed while iterating; the full project once per fix.
+
+- Round 24 (Dec 22, on 9a6856b): 5 found, drafts in NEXT-24-BUGS.md, branches pushed: cond.time.session reads the bar time on tick frames, paper venue never gets mark/index prices for reference stops, held OTO child ignores its GTD, Gate perpetual publishes internal (insurance/ADL) trades, Gate futures streamed fills lose the millisecond. Held: stop-limit-continuous-remainder-taker (near #2137).
+- Round 24 came back clean: Documents flow nodes (timer, counter, latch, gate, completeRun), condition nodes (compare, inBand, not, once, all/any, pinBar, engulfing, afterBars, holdFor), DocumentStrategy 1.0.1 changes; backtest reduce-only clamp, FOK/IOC, post-only, stop-market gaps, trailing triggers, market-to-limit; sandbox book/queue fills, stop on book, modifies, reconnect; Gate futures size sign, reduce_only, text ids, amend, cancel, leverage, multipliers, dated expiry/fees, funding fields, bar parsing.
+- Round 24 repeats seen: restored warm-up re-fires an action trigger (#3107), flow.delay growth (#3268), crossing limit remainder on trade print (#2137), OUO partials on margin (#232), Gate futures iceberg (#3054), Gate cancel-all no side (#3006 pattern).
