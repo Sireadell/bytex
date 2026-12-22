@@ -11,6 +11,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - NEXT-2L-BUGS.md (round 23): session-open-window, bitget-overlapping-spot-amend.
 - NEXT-24-BUGS.md (round 24): session-tick-time, sandbox-mark-index-stops, held-oto-child-gtd-expiry, gate-internal-trades, gate-futures-fill-ms.
 - NEXT-25-BUGS.md (round 25): binance-usdm-algo-orders, bybit-option-reduce-only, query-order-answer-off-loop, hyperliquid-market-order-report.
+- NEXT-26-BUGS.md (round 26): oto-child-stale-margin-hold, hedged-rollover-legs, okx-trades-all, commission-rounds-notional-first.
 - session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
 
 ## Rules (from the user)
@@ -75,3 +76,6 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Round 25 came back clean: Bybit amend/cancel/private handlers/instruments/candles/books; Binance listenKey reconnect, ACCOUNT_UPDATE, futures amend PUT, order-report expiry; Hyperliquid bbo/l2Book/activeAssetCtx, instruments, clearinghouseState, order/fill report filters; Live ReconcileAsync paths, StartHalted, DispatchingExecutionSink, Halt/Resume guards.
 - Round 25 repeats or weak: cached open order never closed when the venue list drops it (#278), Binance futures fills >7 days (#1855/#1938 pattern), Bybit cancel-all other strategies (#3006), Bybit orderLinkId length, spotBorrow in walletBalance. Note: Binance trailing callbackRate ceiling is now 20 for algo orders, so PR #1586's cap of 10 is too strict.
 - Tip for helpers: prove a test on main with a patch file, not git stash (worktrees share one stash).
+
+- Round 26 (Dec 22, on 9a6856b): 4 found, drafts in NEXT-26-BUGS.md, branches pushed: released OTO child keeps an opening-margin hold, rollover interest charged on net position on hedging venues, OKX live trades from the aggregated trades channel, CalculateCommission rounds notional before the rate. Held: bitget-futures-amend-original-cancel (futures twin of #886).
+- Round 26 came back clean: Bitget futures place-order fields, private order/account streams, position reports, cancel marginCoin; OKX books sequence, tickers/mark/index/funding, candle confirm, instruments, history paging; Core Price/Quantity/Money parse/format, MakePrice/MakeQuantity, Notional/SettlementValue, InstrumentJson; backtest partial-fill re-reservation, Modify affordability, cash holds, inverse funding, CheckMargin triggers.
