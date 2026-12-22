@@ -10,6 +10,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 ## UNPOSTED BATCHES (keep this list current; nothing below is on BYTEX-TRADE yet)
 - NEXT-2L-BUGS.md (round 23): session-open-window, bitget-overlapping-spot-amend.
 - NEXT-24-BUGS.md (round 24): session-tick-time, sandbox-mark-index-stops, held-oto-child-gtd-expiry, gate-internal-trades, gate-futures-fill-ms.
+- NEXT-25-BUGS.md (round 25): binance-usdm-algo-orders, bybit-option-reduce-only, query-order-answer-off-loop, hyperliquid-market-order-report.
 - session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
 
 ## Rules (from the user)
@@ -69,3 +70,8 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Round 24 (Dec 22, on 9a6856b): 5 found, drafts in NEXT-24-BUGS.md, branches pushed: cond.time.session reads the bar time on tick frames, paper venue never gets mark/index prices for reference stops, held OTO child ignores its GTD, Gate perpetual publishes internal (insurance/ADL) trades, Gate futures streamed fills lose the millisecond. Held: stop-limit-continuous-remainder-taker (near #2137).
 - Round 24 came back clean: Documents flow nodes (timer, counter, latch, gate, completeRun), condition nodes (compare, inBand, not, once, all/any, pinBar, engulfing, afterBars, holdFor), DocumentStrategy 1.0.1 changes; backtest reduce-only clamp, FOK/IOC, post-only, stop-market gaps, trailing triggers, market-to-limit; sandbox book/queue fills, stop on book, modifies, reconnect; Gate futures size sign, reduce_only, text ids, amend, cancel, leverage, multipliers, dated expiry/fees, funding fields, bar parsing.
 - Round 24 repeats seen: restored warm-up re-fires an action trigger (#3107), flow.delay growth (#3268), crossing limit remainder on trade print (#2137), OUO partials on margin (#232), Gate futures iceberg (#3054), Gate cancel-all no side (#3006 pattern).
+
+- Round 25 (Dec 22, on 9a6856b): 4 found, drafts in NEXT-25-BUGS.md, branches pushed: Binance USD-M conditional orders still sent to /fapi/v1/order instead of /fapi/v1/algoOrder, Bybit option reduce-only sent without reduceOnly, QueryOrder answer applied off the runtime thread, Hyperliquid venue market order reported as Gtc limit.
+- Round 25 came back clean: Bybit amend/cancel/private handlers/instruments/candles/books; Binance listenKey reconnect, ACCOUNT_UPDATE, futures amend PUT, order-report expiry; Hyperliquid bbo/l2Book/activeAssetCtx, instruments, clearinghouseState, order/fill report filters; Live ReconcileAsync paths, StartHalted, DispatchingExecutionSink, Halt/Resume guards.
+- Round 25 repeats or weak: cached open order never closed when the venue list drops it (#278), Binance futures fills >7 days (#1855/#1938 pattern), Bybit cancel-all other strategies (#3006), Bybit orderLinkId length, spotBorrow in walletBalance. Note: Binance trailing callbackRate ceiling is now 20 for algo orders, so PR #1586's cap of 10 is too strict.
+- Tip for helpers: prove a test on main with a patch file, not git stash (worktrees share one stash).
