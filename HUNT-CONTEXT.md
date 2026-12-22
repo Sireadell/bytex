@@ -13,6 +13,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - NEXT-25-BUGS.md (round 25): binance-usdm-algo-orders, bybit-option-reduce-only, query-order-answer-off-loop, hyperliquid-market-order-report.
 - NEXT-26-BUGS.md (round 26): oto-child-stale-margin-hold, hedged-rollover-legs, okx-trades-all, commission-rounds-notional-first.
 - NEXT-27-BUGS.md (round 27): net-exposure-negative-price, l1-book-snapshot-deltas, transition-on-inactive-node, schema-required-objects.
+- NEXT-28-BUGS.md (round 28): gtd-expiry-without-data, ladder-level-below-minimum.
 - session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
 
 ## Rules (from the user)
@@ -83,3 +84,7 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 
 - Round 27 (Dec 22, on 9a6856b): 4 found, drafts in NEXT-27-BUGS.md, branches pushed: NetExposure negative below-zero price nets against other instruments, L1 book from a snapshot deltas batch keeps the worst level, validator accepts a transition on a node outside its source phase, exported schema requires defaulted object params.
 - Round 27 came back clean: Cli outside Program/SnapshotCommands (many repeats), Portfolio UpdateAccount/margins/realized PnL/hedged NetPosition, OrderBook L2/L3 ops and SimulateFills, BarWindow, validator port/cycle/int/enum rules. Lead for later: Order.ApplyFilled LeavesQuantity on quote-quantity orders (#86 covers backtest only); DataType.Topic uses Type.Name.
+
+- Round 28 (Dec 22, on 9a6856b): 2 found, drafts in NEXT-28-BUGS.md, branches pushed: backtest GTD/DAY orders expire only when data arrives, act.ladder sends levels below the instrument minimum.
+- Round 28 came back clean: Core Model/Orders and Commands (quote-quantity LeavesQuantity is PR #2541), act.order/bracket/trail/moveStop/modify/cancel/scaleOut, Sizing modes, risk.maxPositions, TestClock ordering, BacktestEngine bounds, History() bounds, TimeBarAggregator stamping.
+- Yield is dropping (rounds 24-28: 5, 4, 4, 4, 2).
