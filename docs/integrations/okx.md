@@ -184,6 +184,14 @@ All three families answer an unlisted instrument identically: **HTTP 200 with co
 Binance's USD-M futures. An unknown `instType` is HTTP 400 with `51000` and is never
 treated as "not listed".
 
+## Paper trading
+
+Use the sandbox execution client with the OKX data client for paper trading:
+`examples/configs/sandbox-okx-ema-cross.json` is that node on public BTC-USDT spot
+data, ready to run with `bytex run --config`. No key is needed. Its strategy reads
+computed one-minute bars, built from the trades on the public socket, and the sandbox
+venue fills against the quotes and trades the same client streams.
+
 ## Free data
 
 A daily trade archive, one zip per instrument per day, verified for spot and swaps
