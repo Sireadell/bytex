@@ -12,6 +12,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - NEXT-24-BUGS.md (round 24): session-tick-time, sandbox-mark-index-stops, held-oto-child-gtd-expiry, gate-internal-trades, gate-futures-fill-ms.
 - NEXT-25-BUGS.md (round 25): binance-usdm-algo-orders, bybit-option-reduce-only, query-order-answer-off-loop, hyperliquid-market-order-report.
 - NEXT-26-BUGS.md (round 26): oto-child-stale-margin-hold, hedged-rollover-legs, okx-trades-all, commission-rounds-notional-first.
+- NEXT-27-BUGS.md (round 27): net-exposure-negative-price, l1-book-snapshot-deltas, transition-on-inactive-node, schema-required-objects.
 - session-open-window and session-tick-time both touch SessionPhaseNode (different lines, different causes); post open-window first.
 
 ## Rules (from the user)
@@ -79,3 +80,6 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 
 - Round 26 (Dec 22, on 9a6856b): 4 found, drafts in NEXT-26-BUGS.md, branches pushed: released OTO child keeps an opening-margin hold, rollover interest charged on net position on hedging venues, OKX live trades from the aggregated trades channel, CalculateCommission rounds notional before the rate. Held: bitget-futures-amend-original-cancel (futures twin of #886).
 - Round 26 came back clean: Bitget futures place-order fields, private order/account streams, position reports, cancel marginCoin; OKX books sequence, tickers/mark/index/funding, candle confirm, instruments, history paging; Core Price/Quantity/Money parse/format, MakePrice/MakeQuantity, Notional/SettlementValue, InstrumentJson; backtest partial-fill re-reservation, Modify affordability, cash holds, inverse funding, CheckMargin triggers.
+
+- Round 27 (Dec 22, on 9a6856b): 4 found, drafts in NEXT-27-BUGS.md, branches pushed: NetExposure negative below-zero price nets against other instruments, L1 book from a snapshot deltas batch keeps the worst level, validator accepts a transition on a node outside its source phase, exported schema requires defaulted object params.
+- Round 27 came back clean: Cli outside Program/SnapshotCommands (many repeats), Portfolio UpdateAccount/margins/realized PnL/hedged NetPosition, OrderBook L2/L3 ops and SimulateFills, BarWindow, validator port/cycle/int/enum rules. Lead for later: Order.ApplyFilled LeavesQuantity on quote-quantity orders (#86 covers backtest only); DataType.Topic uses Type.Name.
