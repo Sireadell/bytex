@@ -8,7 +8,8 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Fork: https://github.com/Sireadell/bytex. Fix branches are named sireadell-<slug>. This branch (sireadell-drafts) holds the drafts files.
 
 ## UNPOSTED BATCHES (keep this list current; nothing below is on BYTEX-TRADE yet)
-- None. Rounds 23 to 29 were posted Dec 22 (see "Already hunted").
+- Dec 23, 27 bugs from the main task thread's rounds 24-43, in this posting order: NEXT-3M-BUGS.md, NEXT-2N-BUGS.md, NEXT-2O-BUGS.md, NEXT-3P-BUGS.md, NEXT-2Q-BUGS.md, NEXT-1R-BUG.md, NEXT-2S-BUGS.md, NEXT-1T-BUG.md, NEXT-2U-BUGS.md, NEXT-2V-BUGS.md, NEXT-1W-BUG.md, NEXT-2X-BUGS.md, NEXT-2Y-BUGS.md, NEXT-1Z-BUG.md, NEXT-1AA-BUG.md. User said "post" Dec 23 05:19Z.
+- Held, not to post: cache-queue-upsize (own #2237 twin), ema-cross-close-in-flight, restored-entry-cancel-exits (#782 restart variant), atr-tiny-ranges, custom DataType topic.
 
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
@@ -94,3 +95,5 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Round 29 (Dec 22, on 9a6856b): 2 found, drafts in NEXT-29-BUGS.md, branches pushed: Component.Fault() from a lifecycle hook is undone, data.position barsHeld counts warm-up bars for an adopted position.
 - Round 29 came back clean: backtest Models.cs (fees, fill model, latency), SimulationModule plumbing, BacktestBatch and BacktestSearch; MessageBus, Identifiers, TradingRuntime lifecycle; data.* nodes, ind.math/zscore, level.fib/pinned/prevBar/range, indicator warm-up lengths.
 - Dec 22: user made the hackathon TRACKS the priority over bug hunting. Bug hunting paused after round 29.
+
+- Dec 23: main task thread ran rounds 24-43 (twins of half-applied 1.0.1 fixes, docs vs code, two-client nodes, emulation, book/mark data). Yield near zero by rounds 41-43. User said stop hunting Dec 23 05:11Z.
