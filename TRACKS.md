@@ -1,3 +1,5 @@
+> SUPERSEDED Dec 23: use tracks/README.md. Do not run section 2 (OKX); the sandbox entry is now Bybit.
+
 # Hackathon tracks: where Sireadell stands (Dec 22, 2026)
 
 Rules: https://dorahacks.io/hackathon/bytex-trading-engine/detail and .github/hackathon/README.md on main.
