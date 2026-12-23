@@ -1,0 +1,4 @@
+$ dotnet run --project src/Bytex.Cli -- documents validate --document ./documents/ema-cross.json
+INFO CONTEXT_SKIPPED: Instrument and data checks were skipped: no catalog or cache was supplied.
+EMA cross: valid (0 warnings)
+EXIT=0 WALL=6.16s

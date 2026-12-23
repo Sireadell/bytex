@@ -1,0 +1,948 @@
+$ BYTEX_LIVE_VENUE_TESTS=1 dotnet test tests/Bytex.Adapters.Tests --filter "FullyQualifiedName~Live"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Bytex.Core -> /home/claude/bytex-trade/t-run/src/Bytex.Core/bin/Debug/net10.0/Bytex.Core.dll
+  Bytex.Data -> /home/claude/bytex-trade/t-run/src/Bytex.Data/bin/Debug/net10.0/Bytex.Data.dll
+  Bytex.Backtest -> /home/claude/bytex-trade/t-run/src/Bytex.Backtest/bin/Debug/net10.0/Bytex.Backtest.dll
+  Bytex.Live -> /home/claude/bytex-trade/t-run/src/Bytex.Live/bin/Debug/net10.0/Bytex.Live.dll
+  Bytex.Adapters.Binance -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/bin/Debug/net10.0/Bytex.Adapters.Binance.dll
+  Bytex.Adapters.Bitget -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/bin/Debug/net10.0/Bytex.Adapters.Bitget.dll
+  Bytex.Adapters.Bybit -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/bin/Debug/net10.0/Bytex.Adapters.Bybit.dll
+  Bytex.Adapters.Databento -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Databento/bin/Debug/net10.0/Bytex.Adapters.Databento.dll
+  Bytex.Adapters.Gate -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/bin/Debug/net10.0/Bytex.Adapters.Gate.dll
+  Bytex.Adapters.Hyperliquid -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/bin/Debug/net10.0/Bytex.Adapters.Hyperliquid.dll
+  Bytex.Adapters.Kraken -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/bin/Debug/net10.0/Bytex.Adapters.Kraken.dll
+  Bytex.Adapters.Kucoin -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/bin/Debug/net10.0/Bytex.Adapters.Kucoin.dll
+  Bytex.Adapters.Okx -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/bin/Debug/net10.0/Bytex.Adapters.Okx.dll
+  Bytex.Adapters.Tardis -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Tardis/bin/Debug/net10.0/Bytex.Adapters.Tardis.dll
+  Bytex.Adapters.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.98]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-spot", venue: "BINANCE") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-spot", venue: "BINANCE") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Binance.BinanceHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceCommon.cs:line 578
+   at Bytex.Adapters.Binance.BinanceInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceInstrumentProvider.cs:line 32
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:05.65]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "gate-futures", venue: "GATE") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "gate-futures", venue: "GATE") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Gate.GateHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 439
+   at Bytex.Adapters.Gate.GateFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateFutures.cs:line 256
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:07.33]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kraken-futures", venue: "KRAKEN") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kraken-futures", venue: "KRAKEN") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kraken.KrakenHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 398
+   at Bytex.Adapters.Kraken.KrakenFuturesInstrumentProvider.CatalogAsync(CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenFutures.cs:line 414
+   at Bytex.Adapters.Kraken.KrakenFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenFutures.cs:line 356
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:08.78]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kraken-spot", venue: "KRAKEN") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kraken-spot", venue: "KRAKEN") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kraken.KrakenHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 398
+   at Bytex.Adapters.Kraken.KrakenInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 750
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:10.41]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kucoin-futures", venue: "KUCOIN") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kucoin-futures", venue: "KUCOIN") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, String version, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 336
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 307
+   at Bytex.Adapters.Kucoin.KucoinFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinFutures.cs:line 219
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:12.13]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bitget-usdt", venue: "BITGET") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bitget-usdt", venue: "BITGET") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bitget.BitgetHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 707
+   at Bytex.Adapters.Bitget.BitgetInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 966
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:13.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "okx-swap", venue: "OKX") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "okx-swap", venue: "OKX") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Okx.OkxHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 662
+   at Bytex.Adapters.Okx.OkxHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 627
+   at Bytex.Adapters.Okx.OkxInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxInstruments.cs:line 67
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:15.46]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "gate-spot", venue: "GATE") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "gate-spot", venue: "GATE") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Gate.GateHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 439
+   at Bytex.Adapters.Gate.GateInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 684
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:17.12]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-usdm", venue: "BINANCE") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-usdm", venue: "BINANCE") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Binance.BinanceHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceCommon.cs:line 578
+   at Bytex.Adapters.Binance.BinanceInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceInstrumentProvider.cs:line 32
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:18.72]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "okx-spot", venue: "OKX") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "okx-spot", venue: "OKX") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Okx.OkxHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 662
+   at Bytex.Adapters.Okx.OkxHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 627
+   at Bytex.Adapters.Okx.OkxInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxInstruments.cs:line 67
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:20.37]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bitget-spot", venue: "BITGET") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bitget-spot", venue: "BITGET") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bitget.BitgetHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 707
+   at Bytex.Adapters.Bitget.BitgetInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 951
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:22.05]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-coinm", venue: "BINANCE") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "binance-coinm", venue: "BINANCE") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Binance.BinanceHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceCommon.cs:line 578
+   at Bytex.Adapters.Binance.BinanceInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceInstrumentProvider.cs:line 32
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:23.71]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-spot", venue: "BYBIT") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-spot", venue: "BYBIT") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:27.02]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-linear", venue: "BYBIT") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-linear", venue: "BYBIT") [3 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:28.64]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kucoin-spot", venue: "KUCOIN") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "kucoin-spot", venue: "KUCOIN") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, String version, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 336
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 307
+   at Bytex.Adapters.Kucoin.KucoinInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 505
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:30.34]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "hyperliquid", venue: "HYPERLIQUID") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "hyperliquid", venue: "HYPERLIQUID") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Hyperliquid.HyperliquidHttp.InfoAsync(String type, IReadOnlyDictionary`2 fields, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidCommon.cs:line 848
+   at Bytex.Adapters.Hyperliquid.HyperliquidInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidInstrumentProvider.cs:line 159
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:33.73]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-inverse", venue: "BYBIT") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(family: "bybit-inverse", venue: "BYBIT") [3 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert(String family, String venue) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 99
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:33.73]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "bitget-usdt") [FAIL]
+[xUnit.net 00:00:33.74]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "bybit-linear") [FAIL]
+[xUnit.net 00:00:33.74]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "gate-futures") [FAIL]
+[xUnit.net 00:00:33.74]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "hyperliquid") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "kucoin-futures") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "okx-swap") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "gate-futures") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "bybit-linear") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "hyperliquid") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "bitget-usdt") [1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bitget.BitgetHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 707
+   at Bytex.Adapters.Bitget.BitgetInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 966
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "bybit-linear") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "gate-futures") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Gate.GateHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 439
+   at Bytex.Adapters.Gate.GateFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateFutures.cs:line 256
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "hyperliquid") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Hyperliquid.HyperliquidHttp.InfoAsync(String type, IReadOnlyDictionary`2 fields, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidCommon.cs:line 848
+   at Bytex.Adapters.Hyperliquid.HyperliquidInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidInstrumentProvider.cs:line 159
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "kucoin-futures") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, String version, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 336
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 307
+   at Bytex.Adapters.Kucoin.KucoinFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinFutures.cs:line 219
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(family: "okx-swap") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Okx.OkxHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 662
+   at Bytex.Adapters.Okx.OkxHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 627
+   at Bytex.Adapters.Okx.OkxInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxInstruments.cs:line 67
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "gate-futures") [1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Gate.GateHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 439
+   at Bytex.Adapters.Gate.GateFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateFutures.cs:line 256
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 171
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "bybit-linear") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 171
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "hyperliquid") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Hyperliquid.HyperliquidHttp.InfoAsync(String type, IReadOnlyDictionary`2 fields, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidCommon.cs:line 848
+   at Bytex.Adapters.Hyperliquid.HyperliquidInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidInstrumentProvider.cs:line 159
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 171
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "okx-swap") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "bitget-usdt") [FAIL]
+[xUnit.net 00:00:33.75]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "kucoin-futures") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "okx-swap") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Okx.OkxHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 662
+   at Bytex.Adapters.Okx.OkxHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 627
+   at Bytex.Adapters.Okx.OkxInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxInstruments.cs:line 67
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 171
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "bitget-usdt") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bitget.BitgetHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 707
+   at Bytex.Adapters.Bitget.BitgetInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 966
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 171
+--- End of stack trace from previous location ---
+  Failed Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(family: "kucoin-futures") [< 1 ms]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, String version, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 336
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 307
+   at Bytex.Adapters.Kucoin.KucoinFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinFutures.cs:line 219
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.LoadOnceAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 85
+   at Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveInstrumentShapeTests.cs:line 171
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:35.68]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "okx-swap") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "okx-swap") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Okx.OkxHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 662
+   at Bytex.Adapters.Okx.OkxHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 627
+   at Bytex.Adapters.Okx.OkxInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxInstruments.cs:line 67
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 60
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:37.33]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "kraken-spot") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "kraken-spot") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kraken.KrakenHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 398
+   at Bytex.Adapters.Kraken.KrakenInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 750
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 78
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:38.99]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "hyperliquid") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "hyperliquid") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Hyperliquid.HyperliquidHttp.InfoAsync(String type, IReadOnlyDictionary`2 fields, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidCommon.cs:line 848
+   at Bytex.Adapters.Hyperliquid.HyperliquidInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidInstrumentProvider.cs:line 159
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 107
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:40.61]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "binance-spot") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "binance-spot") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Binance.BinanceHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceCommon.cs:line 578
+   at Bytex.Adapters.Binance.BinanceInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceInstrumentProvider.cs:line 32
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 42
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:43.95]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "bybit-linear") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "bybit-linear") [3 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 51
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:45.57]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "gate-futures") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "gate-futures") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Gate.GateHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 439
+   at Bytex.Adapters.Gate.GateFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateFutures.cs:line 256
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 98
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:47.25]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "bitget-usdt") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "bitget-usdt") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bitget.BitgetHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 707
+   at Bytex.Adapters.Bitget.BitgetInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 966
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 89
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:48.94]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "kucoin-spot") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(family: "kucoin-spot") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, String version, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 336
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 307
+   at Bytex.Adapters.Kucoin.KucoinInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 505
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 69
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 202
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:50.69]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "hyperliquid") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "hyperliquid") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Hyperliquid.HyperliquidHttp.InfoAsync(String type, IReadOnlyDictionary`2 fields, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidCommon.cs:line 848
+   at Bytex.Adapters.Hyperliquid.HyperliquidInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/HyperliquidInstrumentProvider.cs:line 159
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 107
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:52.35]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "binance-spot") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "binance-spot") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Binance.BinanceHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceCommon.cs:line 578
+   at Bytex.Adapters.Binance.BinanceInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/BinanceInstrumentProvider.cs:line 32
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 42
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:54.01]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "kraken-spot") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "kraken-spot") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kraken.KrakenHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 398
+   at Bytex.Adapters.Kraken.KrakenInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/KrakenCommon.cs:line 750
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 78
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:55.71]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "okx-swap") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "okx-swap") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Okx.OkxHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 662
+   at Bytex.Adapters.Okx.OkxHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxCommon.cs:line 627
+   at Bytex.Adapters.Okx.OkxInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/OkxInstruments.cs:line 67
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 60
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:59.10]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "bybit-linear") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "bybit-linear") [3 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bybit.BybitHttp.GetPublicAsync(String path, IReadOnlyDictionary`2 query, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 500
+   at Bytex.Adapters.Bybit.BybitInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/BybitCommon.cs:line 708
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 51
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:00.65]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "gate-futures") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "gate-futures") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Gate.GateHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateCommon.cs:line 439
+   at Bytex.Adapters.Gate.GateFuturesInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/GateFutures.cs:line 256
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 98
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:02.07]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "kucoin-spot") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "kucoin-spot") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendOnceAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, String version, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 336
+   at Bytex.Adapters.Kucoin.KucoinHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 307
+   at Bytex.Adapters.Kucoin.KucoinInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/KucoinCommon.cs:line 505
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 69
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+[xUnit.net 00:01:03.23]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "bitget-usdt") [FAIL]
+  Failed Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(family: "bitget-usdt") [1 s]
+  Error Message:
+   System.Net.Http.HttpRequestException : The proxy tunnel request to proxy 'http://127.0.0.1:<port>/' failed with status code '403'."
+  Stack Trace:
+     at System.Net.Http.HttpConnectionPool.EstablishProxyTunnelAsync(Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.DecompressionHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Bytex.Live.Network.HttpClientWrapper.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, HttpContent body, IReadOnlyDictionary`2 headers, Int32 weight, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Live/Network/HttpClientWrapper.cs:line 285
+   at Bytex.Adapters.Bitget.BitgetHttp.SendAsync(HttpMethod method, String path, IReadOnlyDictionary`2 query, String json, Boolean signed, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 707
+   at Bytex.Adapters.Bitget.BitgetInstrumentProvider.LoadAllAsync(CancellationToken ct, IReadOnlyDictionary`2 filters) in /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/BitgetCommon.cs:line 966
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.FetchAsync(String family, DateTimeOffset start, DateTimeOffset end) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 89
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.WindowAsync(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 189
+   at Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end(String family) in /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Live/LiveHistoryShapeTests.cs:line 164
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    45, Passed:    27, Skipped:     0, Total:    72, Duration: 1 m 1 s - Bytex.Adapters.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+EXIT=1 WALL=71s

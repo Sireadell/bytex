@@ -1,0 +1,4 @@
+$ dotnet run --no-build --project src/Bytex.Cli -- documents validate --document /tmp/tr-min/ema-fast1.json --catalog ./catalog
+BLOCK PARAMETER_INVALID: Parameter 'fast' value 1 is below its minimum 2.
+EMA cross: 1 blocking findings
+EXIT=1 WALL=0.89s

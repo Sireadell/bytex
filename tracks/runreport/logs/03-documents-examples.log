@@ -1,0 +1,5 @@
+$ dotnet run --project src/Bytex.Cli -- documents examples --out ./documents
+wrote ./documents/breakout-retest.json
+wrote ./documents/ema-cross.json
+wrote ./documents/support-bounce.json
+EXIT=0 WALL=7.06s

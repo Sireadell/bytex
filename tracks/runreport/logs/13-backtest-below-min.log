@@ -1,0 +1,14 @@
+$ dotnet run --no-build --project src/Bytex.Cli -- backtest --config /tmp/tr-min/bt.json
+16:18:22.224 info: Bytex.Core.Engines.OrderCoordinator[0] Registered execution client SIM for SIM
+16:18:22.231 info: Bytex.Core.Engines.MarketDataService[0] Registered data client SIM
+16:18:22.237 info: Bytex.Backtest.BacktestEngine[0] Added venue SIM (Cash, Netting, margin rate)
+16:18:22.617 info: Bytex.Backtest.BacktestEngine[0] Added 5000 data elements (total 5000)
+Unhandled exception: System.InvalidOperationException: Strategy definition 'EMA cross (document)' is invalid: BLOCK PARAMETER_INVALID: Parameter 'fast' value 1 is below its minimum 2.
+   at Bytex.Core.Plugins.PluginRegistry.CreateStrategy(StrategyDefinition definition) in /home/claude/bytex-trade/t-run/src/Bytex.Core/Plugins/Plugins.cs:line 179
+   at Bytex.Backtest.BacktestNode.BuildEngineAsync(BacktestRunConfig run, IReadOnlyDictionary`2 catalogs, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Backtest/BacktestNode.cs:line 879
+   at Bytex.Backtest.BacktestNode.RunAsync(BacktestRunConfig run, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Backtest/BacktestNode.cs:line 643
+   at Bytex.Backtest.BacktestNode.RunAsync(IEnumerable`1 runs, CancellationToken ct) in /home/claude/bytex-trade/t-run/src/Bytex.Backtest/BacktestNode.cs:line 418
+   at Bytex.Cli.Program.<>c__DisplayClass4_0.<<BuildBacktestCommand>b__0>d.MoveNext() in /home/claude/bytex-trade/t-run/src/Bytex.Cli/Program.cs:line 188
+--- End of stack trace from previous location ---
+   at System.CommandLine.Invocation.InvocationPipeline.InvokeAsync(ParseResult parseResult, CancellationToken cancellationToken)
+EXIT=1 WALL=1.79s

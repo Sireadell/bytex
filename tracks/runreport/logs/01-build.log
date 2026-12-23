@@ -1,0 +1,72 @@
+2026-12-23T16:08:04Z
+  Determining projects to restore...
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/Bytex.Adapters.Bybit.csproj (in 1.82 sec).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Databento/Bytex.Adapters.Databento.csproj (in 1.82 sec).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Cli/Bytex.Cli.csproj (in 1.82 sec).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/Bytex.Adapters.Bitget.csproj (in 5 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/Bytex.Adapters.Binance.csproj (in 6 ms).
+  Restored /home/claude/bytex-trade/t-run/examples/Bytex.Examples.Nodes/Bytex.Examples.Nodes.csproj (in 4 ms).
+  Restored /home/claude/bytex-trade/t-run/examples/Bytex.Examples/Bytex.Examples.csproj (in 10 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Indicators.Tests/Bytex.Indicators.Tests.csproj (in 173 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Live.Tests/Bytex.Live.Tests.csproj (in 183 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Documents.Tests/Bytex.Documents.Tests.csproj (in 164 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Persistence.Redis/Bytex.Persistence.Redis.csproj (in 7 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Core.Tests/Bytex.Core.Tests.csproj (in 3 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Data.Tests/Bytex.Data.Tests.csproj (in 9 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Backtest.Tests/Bytex.Backtest.Tests.csproj (in 11 ms).
+  Restored /home/claude/bytex-trade/t-run/bench/Bytex.Benchmarks/Bytex.Benchmarks.csproj (in 2.13 sec).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Persistence.Postgres/Bytex.Persistence.Postgres.csproj (in 3 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Persistence.S3/Bytex.Persistence.S3.csproj (in 4 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/Bytex.Adapters.Tests.csproj (in 14 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Indicators/Bytex.Indicators.csproj (in 3 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Live/Bytex.Live.csproj (in 4 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Documents/Bytex.Documents.csproj (in 4 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Data/Bytex.Data.csproj (in 8 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Core/Bytex.Core.csproj (in 3 ms).
+  Restored /home/claude/bytex-trade/t-run/tests/Bytex.Cli.Tests/Bytex.Cli.Tests.csproj (in 42 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/Bytex.Adapters.Kucoin.csproj (in 5 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Backtest/Bytex.Backtest.csproj (in 10 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Tardis/Bytex.Adapters.Tardis.csproj (in 10 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/Bytex.Adapters.Okx.csproj (in 12 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/Bytex.Adapters.Gate.csproj (in 10 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/Bytex.Adapters.Hyperliquid.csproj (in 23 ms).
+  Restored /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/Bytex.Adapters.Kraken.csproj (in 21 ms).
+  Bytex.Core -> /home/claude/bytex-trade/t-run/src/Bytex.Core/bin/Debug/net10.0/Bytex.Core.dll
+  Bytex.Indicators -> /home/claude/bytex-trade/t-run/src/Bytex.Indicators/bin/Debug/net10.0/Bytex.Indicators.dll
+  Bytex.Data -> /home/claude/bytex-trade/t-run/src/Bytex.Data/bin/Debug/net10.0/Bytex.Data.dll
+  Bytex.Persistence.Redis -> /home/claude/bytex-trade/t-run/src/Bytex.Persistence.Redis/bin/Debug/net10.0/Bytex.Persistence.Redis.dll
+  Bytex.Persistence.S3 -> /home/claude/bytex-trade/t-run/src/Bytex.Persistence.S3/bin/Debug/net10.0/Bytex.Persistence.S3.dll
+  Bytex.Core.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Core.Tests/bin/Debug/net10.0/Bytex.Core.Tests.dll
+  Bytex.Persistence.Postgres -> /home/claude/bytex-trade/t-run/src/Bytex.Persistence.Postgres/bin/Debug/net10.0/Bytex.Persistence.Postgres.dll
+  Bytex.Indicators.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Indicators.Tests/bin/Debug/net10.0/Bytex.Indicators.Tests.dll
+  Bytex.Backtest -> /home/claude/bytex-trade/t-run/src/Bytex.Backtest/bin/Debug/net10.0/Bytex.Backtest.dll
+  Bytex.Data.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Data.Tests/bin/Debug/net10.0/Bytex.Data.Tests.dll
+  Bytex.Documents -> /home/claude/bytex-trade/t-run/src/Bytex.Documents/bin/Debug/net10.0/Bytex.Documents.dll
+  Bytex.Examples.Nodes -> /home/claude/bytex-trade/t-run/examples/Bytex.Examples.Nodes/bin/Debug/net10.0/Bytex.Examples.Nodes.dll
+  Bytex.Benchmarks -> /home/claude/bytex-trade/t-run/bench/Bytex.Benchmarks/bin/Debug/net10.0/Bytex.Benchmarks.dll
+  Bytex.Live -> /home/claude/bytex-trade/t-run/src/Bytex.Live/bin/Debug/net10.0/Bytex.Live.dll
+  Bytex.Adapters.Binance -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/bin/Debug/net10.0/Bytex.Adapters.Binance.dll
+  Bytex.Adapters.Tardis -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Tardis/bin/Debug/net10.0/Bytex.Adapters.Tardis.dll
+  Bytex.Adapters.Okx -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/bin/Debug/net10.0/Bytex.Adapters.Okx.dll
+  Bytex.Backtest.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Backtest.Tests/bin/Debug/net10.0/Bytex.Backtest.Tests.dll
+  Bytex.Adapters.Kraken -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/bin/Debug/net10.0/Bytex.Adapters.Kraken.dll
+  Bytex.Adapters.Bitget -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/bin/Debug/net10.0/Bytex.Adapters.Bitget.dll
+  Bytex.Documents.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Documents.Tests/bin/Debug/net10.0/Bytex.Documents.Tests.dll
+  Bytex.Adapters.Bybit -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/bin/Debug/net10.0/Bytex.Adapters.Bybit.dll
+  Bytex.Adapters.Gate -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/bin/Debug/net10.0/Bytex.Adapters.Gate.dll
+  Bytex.Live.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Live.Tests/bin/Debug/net10.0/Bytex.Live.Tests.dll
+  Bytex.Adapters.Hyperliquid -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/bin/Debug/net10.0/Bytex.Adapters.Hyperliquid.dll
+  Bytex.Adapters.Kucoin -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/bin/Debug/net10.0/Bytex.Adapters.Kucoin.dll
+  Bytex.Adapters.Databento -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Databento/bin/Debug/net10.0/Bytex.Adapters.Databento.dll
+  Bytex.Examples -> /home/claude/bytex-trade/t-run/examples/Bytex.Examples/bin/Debug/net10.0/Bytex.Examples.dll
+  Bytex.Cli -> /home/claude/bytex-trade/t-run/src/Bytex.Cli/bin/Debug/net10.0/bytex.dll
+  Bytex.Cli.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Cli.Tests/bin/Debug/net10.0/Bytex.Cli.Tests.dll
+  Bytex.Adapters.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:16.29
+EXIT=0 WALL=77s
+2026-12-23T16:09:21Z

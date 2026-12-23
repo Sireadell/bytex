@@ -1,0 +1,146 @@
+$ dotnet test -m:1
+  Determining projects to restore...
+  Restored /home/claude/bytex-trade/t-run/examples/Bytex.Examples/Bytex.Examples.csproj (in 335 ms).
+  30 of 31 projects are up-to-date for restore.
+  Bytex.Core -> /home/claude/bytex-trade/t-run/src/Bytex.Core/bin/Debug/net10.0/Bytex.Core.dll
+  Bytex.Data -> /home/claude/bytex-trade/t-run/src/Bytex.Data/bin/Debug/net10.0/Bytex.Data.dll
+  Bytex.Backtest -> /home/claude/bytex-trade/t-run/src/Bytex.Backtest/bin/Debug/net10.0/Bytex.Backtest.dll
+  Bytex.Live -> /home/claude/bytex-trade/t-run/src/Bytex.Live/bin/Debug/net10.0/Bytex.Live.dll
+  Bytex.Adapters.Binance -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Binance/bin/Debug/net10.0/Bytex.Adapters.Binance.dll
+  Bytex.Adapters.Bitget -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bitget/bin/Debug/net10.0/Bytex.Adapters.Bitget.dll
+  Bytex.Adapters.Bybit -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Bybit/bin/Debug/net10.0/Bytex.Adapters.Bybit.dll
+  Bytex.Adapters.Databento -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Databento/bin/Debug/net10.0/Bytex.Adapters.Databento.dll
+  Bytex.Adapters.Gate -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Gate/bin/Debug/net10.0/Bytex.Adapters.Gate.dll
+  Bytex.Adapters.Hyperliquid -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Hyperliquid/bin/Debug/net10.0/Bytex.Adapters.Hyperliquid.dll
+  Bytex.Adapters.Kraken -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kraken/bin/Debug/net10.0/Bytex.Adapters.Kraken.dll
+  Bytex.Adapters.Kucoin -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Kucoin/bin/Debug/net10.0/Bytex.Adapters.Kucoin.dll
+  Bytex.Adapters.Okx -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Okx/bin/Debug/net10.0/Bytex.Adapters.Okx.dll
+  Bytex.Adapters.Tardis -> /home/claude/bytex-trade/t-run/src/Bytex.Adapters.Tardis/bin/Debug/net10.0/Bytex.Adapters.Tardis.dll
+  Bytex.Adapters.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Adapters.Tests/bin/Debug/net10.0/Bytex.Adapters.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:15.51]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert [SKIP]
+  Skipped Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.What_a_venue_lists_still_has_the_fields_the_recordings_assert [1 ms]
+[xUnit.net 00:00:15.52]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument [SKIP]
+[xUnit.net 00:00:15.52]     Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires [SKIP]
+[xUnit.net 00:00:15.52]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert [SKIP]
+[xUnit.net 00:00:15.52]     Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end [SKIP]
+  Skipped Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_venue_that_publishes_a_leverage_ceiling_still_puts_it_on_the_instrument [1 ms]
+  Skipped Bytex.Adapters.Tests.Live.LiveInstrumentShapeTests.A_derivative_family_still_publishes_what_it_requires [1 ms]
+  Skipped Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.A_candle_still_has_the_shape_the_recordings_assert [1 ms]
+  Skipped Bytex.Adapters.Tests.Live.LiveHistoryShapeTests.The_last_bar_of_a_window_is_the_one_that_opens_at_its_end [1 ms]
+
+Passed!  - Failed:     0, Passed:  2509, Skipped:     5, Total:  2514, Duration: 24 s - Bytex.Adapters.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Indicators -> /home/claude/bytex-trade/t-run/src/Bytex.Indicators/bin/Debug/net10.0/Bytex.Indicators.dll
+  Bytex.Backtest.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Backtest.Tests/bin/Debug/net10.0/Bytex.Backtest.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Backtest.Tests/bin/Debug/net10.0/Bytex.Backtest.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:  1003, Skipped:     0, Total:  1003, Duration: 16 s - Bytex.Backtest.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Documents -> /home/claude/bytex-trade/t-run/src/Bytex.Documents/bin/Debug/net10.0/Bytex.Documents.dll
+  Bytex.Persistence.Postgres -> /home/claude/bytex-trade/t-run/src/Bytex.Persistence.Postgres/bin/Debug/net10.0/Bytex.Persistence.Postgres.dll
+  Bytex.Persistence.Redis -> /home/claude/bytex-trade/t-run/src/Bytex.Persistence.Redis/bin/Debug/net10.0/Bytex.Persistence.Redis.dll
+  Bytex.Persistence.S3 -> /home/claude/bytex-trade/t-run/src/Bytex.Persistence.S3/bin/Debug/net10.0/Bytex.Persistence.S3.dll
+  Bytex.Cli -> /home/claude/bytex-trade/t-run/src/Bytex.Cli/bin/Debug/net10.0/bytex.dll
+  Bytex.Examples.Nodes -> /home/claude/bytex-trade/t-run/examples/Bytex.Examples.Nodes/bin/Debug/net10.0/Bytex.Examples.Nodes.dll
+  Bytex.Cli.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Cli.Tests/bin/Debug/net10.0/Bytex.Cli.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Cli.Tests/bin/Debug/net10.0/Bytex.Cli.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   350, Skipped:     0, Total:   350, Duration: 11 m 18 s - Bytex.Cli.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Core.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Core.Tests/bin/Debug/net10.0/Bytex.Core.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Core.Tests/bin/Debug/net10.0/Bytex.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:  2061, Skipped:     0, Total:  2061, Duration: 3 s - Bytex.Core.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Data.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Data.Tests/bin/Debug/net10.0/Bytex.Data.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Data.Tests/bin/Debug/net10.0/Bytex.Data.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:04.25]     Bytex.Data.Tests.S3ObjectStoreTests.Deleting_something_that_is_not_there_is_not_an_error [SKIP]
+[xUnit.net 00:00:04.25]     Bytex.Data.Tests.S3ObjectStoreTests.An_object_written_comes_back_byte_for_byte [SKIP]
+[xUnit.net 00:00:04.26]     Bytex.Data.Tests.S3ObjectStoreTests.A_key_with_characters_that_have_to_be_encoded_is_still_the_key_that_comes_back [SKIP]
+[xUnit.net 00:00:04.26]     Bytex.Data.Tests.S3ObjectStoreTests.A_listing_is_recursive_ordered_and_empty_for_a_prefix_nothing_is_under [SKIP]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.Deleting_something_that_is_not_there_is_not_an_error [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.An_object_written_comes_back_byte_for_byte [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.A_key_with_characters_that_have_to_be_encoded_is_still_the_key_that_comes_back [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.A_listing_is_recursive_ordered_and_empty_for_a_prefix_nothing_is_under [1 ms]
+[xUnit.net 00:00:04.27]     Bytex.Data.Tests.S3ObjectStoreTests.The_same_catalog_writes_reads_lists_and_consolidates_over_object_storage [SKIP]
+[xUnit.net 00:00:04.27]     Bytex.Data.Tests.S3ObjectStoreTests.A_move_puts_the_object_in_its_new_place_and_leaves_nothing_in_the_old_one [SKIP]
+[xUnit.net 00:00:04.27]     Bytex.Data.Tests.S3ObjectStoreTests.A_listing_returns_everything_when_there_is_more_than_one_page_of_it [SKIP]
+[xUnit.net 00:00:04.27]     Bytex.Data.Tests.S3ObjectStoreTests.An_instrument_written_to_object_storage_is_read_back_by_the_catalog [SKIP]
+[xUnit.net 00:00:04.27]     Bytex.Data.Tests.S3ObjectStoreTests.A_refused_request_says_what_the_service_called_it [SKIP]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.The_same_catalog_writes_reads_lists_and_consolidates_over_object_storage [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.A_move_puts_the_object_in_its_new_place_and_leaves_nothing_in_the_old_one [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.A_listing_returns_everything_when_there_is_more_than_one_page_of_it [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.An_instrument_written_to_object_storage_is_read_back_by_the_catalog [1 ms]
+  Skipped Bytex.Data.Tests.S3ObjectStoreTests.A_refused_request_says_what_the_service_called_it [1 ms]
+
+Passed!  - Failed:     0, Passed:   413, Skipped:     9, Total:   422, Duration: 9 s - Bytex.Data.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Documents.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Documents.Tests/bin/Debug/net10.0/Bytex.Documents.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Documents.Tests/bin/Debug/net10.0/Bytex.Documents.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   635, Skipped:     0, Total:   635, Duration: 15 s - Bytex.Documents.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Indicators.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Indicators.Tests/bin/Debug/net10.0/Bytex.Indicators.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Indicators.Tests/bin/Debug/net10.0/Bytex.Indicators.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   511, Skipped:     0, Total:   511, Duration: 681 ms - Bytex.Indicators.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+  Bytex.Live.Tests -> /home/claude/bytex-trade/t-run/tests/Bytex.Live.Tests/bin/Debug/net10.0/Bytex.Live.Tests.dll
+Test run for /home/claude/bytex-trade/t-run/tests/Bytex.Live.Tests/bin/Debug/net10.0/Bytex.Live.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.28]     Bytex.Live.Tests.Persistence.BackingStoreConformanceTests.PostgreSQL_keeps_every_promise [SKIP]
+  Skipped Bytex.Live.Tests.Persistence.BackingStoreConformanceTests.PostgreSQL_keeps_every_promise [1 ms]
+[xUnit.net 00:00:03.28]     Bytex.Live.Tests.Persistence.BackingStoreConformanceTests.Redis_keeps_every_promise [SKIP]
+  Skipped Bytex.Live.Tests.Persistence.BackingStoreConformanceTests.Redis_keeps_every_promise [1 ms]
+[xUnit.net 00:00:04.82]     Bytex.Live.Tests.Persistence.PostgresSchemaTests.Concurrent_nodes_share_new_tables_safely [SKIP]
+  Skipped Bytex.Live.Tests.Persistence.PostgresSchemaTests.Concurrent_nodes_share_new_tables_safely [1 ms]
+[xUnit.net 00:00:05.04]     Bytex.Live.Tests.Persistence.RedisServerTests.Flushing_leaves_nothing_of_this_moduleHost_on_the_server [SKIP]
+[xUnit.net 00:00:05.04]     Bytex.Live.Tests.Persistence.RedisServerTests.An_update_appends_only_the_events_the_server_has_not_got [SKIP]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.Flushing_leaves_nothing_of_this_moduleHost_on_the_server [1 ms]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.An_update_appends_only_the_events_the_server_has_not_got [1 ms]
+[xUnit.net 00:00:05.04]     Bytex.Live.Tests.Persistence.RedisServerTests.A_message_published_to_a_real_stream_is_there_with_its_type_and_its_payload [SKIP]
+[xUnit.net 00:00:05.04]     Bytex.Live.Tests.Persistence.RedisServerTests.Two_traders_on_one_server_do_not_see_each_others_state [SKIP]
+[xUnit.net 00:00:05.05]     Bytex.Live.Tests.Persistence.RedisServerTests.An_event_stream_on_the_server_keeps_the_order_the_events_happened_in [SKIP]
+[xUnit.net 00:00:05.05]     Bytex.Live.Tests.Persistence.RedisServerTests.A_nodes_state_written_to_a_real_server_is_read_back_by_a_second_connection [SKIP]
+[xUnit.net 00:00:05.05]     Bytex.Live.Tests.Persistence.RedisServerTests.A_stream_nobody_reads_is_trimmed_by_the_server_rather_than_growing_without_limit [SKIP]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.A_message_published_to_a_real_stream_is_there_with_its_type_and_its_payload [1 ms]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.Two_traders_on_one_server_do_not_see_each_others_state [1 ms]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.An_event_stream_on_the_server_keeps_the_order_the_events_happened_in [1 ms]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.A_nodes_state_written_to_a_real_server_is_read_back_by_a_second_connection [1 ms]
+  Skipped Bytex.Live.Tests.Persistence.RedisServerTests.A_stream_nobody_reads_is_trimmed_by_the_server_rather_than_growing_without_limit [1 ms]
+
+Passed!  - Failed:     0, Passed:   428, Skipped:    10, Total:   438, Duration: 12 s - Bytex.Live.Tests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+EXIT=0 WALL=820s

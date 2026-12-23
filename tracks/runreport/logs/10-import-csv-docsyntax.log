@@ -1,0 +1,3 @@
+$ dotnet run --no-build --project src/Bytex.Cli -- catalog import-csv --path /tmp/tr-csv/catalog --file /tmp/tr-csv/bars.csv --kind bars --instrument bx-market:v2/SIM/BTCUSDT --candle-series bx-candle:v2/SIM/BTCUSDT/minute/1/last/provider --timestamp-format unix_ms --no-header --separator ; --columns timestamp,open,high,low,close,volume
+'timestamp' is not a field=source pair. Write --columns close=4 or --columns close=last. (Parameter 'mapping')
+EXIT=1 WALL=1.26s

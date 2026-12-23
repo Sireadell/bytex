@@ -1,0 +1,3 @@
+$ dotnet run --project examples/Bytex.Examples -- write-sample-catalog ./catalog 5000
+Wrote bx-market:v2/SIM/BTCUSDT and 5000 bars of bx-candle:v2/SIM/BTCUSDT/minute/1/last/provider to /home/claude/bytex-trade/t-run/catalog
+EXIT=0 WALL=6.26s
