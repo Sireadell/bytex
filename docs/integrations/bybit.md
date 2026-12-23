@@ -88,6 +88,14 @@ expects. It is not part of the signed payload, so carrying one leaves the
 request the venue authenticates byte-for-byte unchanged and the order's own
 identity untouched. Left unset, no such header is sent.
 
+## Paper trading
+
+Use the sandbox execution client with the Bybit data client for paper trading:
+`examples/configs/sandbox-bybit-ema-cross.json` is that node on public BTCUSDT
+spot data, ready to run with `bytex run --config`. No key is needed. Its
+strategy reads computed one-minute bars, built from the `publicTrade` stream,
+and the sandbox venue fills against the book the same client streams.
+
 ## Data
 
 - Quotes from `orderbook.1`, trades from `publicTrade`, bars from `kline.*`
