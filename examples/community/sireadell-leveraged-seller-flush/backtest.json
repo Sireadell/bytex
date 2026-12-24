@@ -1,0 +1,40 @@
+{
+  "engine": {
+    "runId": "leveraged-seller-flush",
+    "tradingRuntime": {
+      "moduleHostId": "BACKTESTER-001"
+    }
+  },
+  "venues": [
+    {
+      "venue": "BINANCE",
+      "accountType": "margin",
+      "startingBalances": [
+        "10000 USDT"
+      ]
+    }
+  ],
+  "data": [
+    {
+      "catalogPath": "./catalog",
+      "dataKind": "bars",
+      "candleSeries": "bx-candle:v2/BINANCE/BTCUSDT-PERP/hour/1/last/provider"
+    },
+    {
+      "catalogPath": "./catalog",
+      "dataKind": "bars",
+      "candleSeries": "bx-candle:v2/BINANCE/BTCUSDT/hour/1/last/provider"
+    }
+  ],
+  "strategies": [
+    {
+      "providerId": "bytex.document",
+      "name": "leveraged-seller-flush",
+      "payload": {
+        "documentPath": "./strategy.json",
+        "strategyId": "leveraged-seller-flush-001"
+      }
+    }
+  ],
+  "outputDirectory": "./reports"
+}
