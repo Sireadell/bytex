@@ -97,3 +97,9 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Dec 22: user made the hackathon TRACKS the priority over bug hunting. Bug hunting paused after round 29.
 
 - Dec 23: main task thread ran rounds 24-43 (twins of half-applied 1.0.1 fixes, docs vs code, two-client nodes, emulation, book/mark data). Yield near zero by rounds 41-43. User said stop hunting Dec 23 05:11Z.
+
+## Dec 24-25 update
+- Posted Dec 24: OKX cancel-all trade mode #4041/#4042, Binance spot emptied balance #4043/#4044.
+- Posted Dec 25: Databento weekend history #5117/#5118, VenueClock offset after a limiter/retry wait #5119/#5120, Bitget spot cancel-replace "failure" #5121/#5122, Gate delivery cancel by text id #5123/#5124, Binance COIN-M algo orders #5355/#5356 (stacked on #3470), Binance depth snapshot weight #5357/#5358, cross-market trigger notional #5359/#5360, Bybit option conditional orders #5361/#5362, catalog bars revisions #5363/#5364, Gate spot market FOK #5365/#5366.
+- Checked clean Dec 24-25: account modes on every venue, instrument lifecycle, cache retention, invariant fuzz of the backtest (9,000 runs), chunked vs single backtests, serializer round trips (75 types), Postgres/S3 stores, Hyperliquid execution, Binance spot, Bybit spot, Bitget futures triggers / OKX algos / Gate futures price orders (not implemented, refused locally).
+- Split from Dec 25: the hunt run from Claude Duet covers EXCHANGE ADAPTERS (src/Bytex.Adapters.*). A Claude Code hunt should stay in the non-adapter projects (Core, Backtest, Live outside adapters, Documents, Indicators, Data, Persistence, Cli) so the two never file the same bug.
