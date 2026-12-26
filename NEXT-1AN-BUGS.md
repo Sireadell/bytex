@@ -3,7 +3,7 @@
 Branches cut from BYTEX-TRADE/bytex main 1aa9c57 (engine code unchanged on latest main 0cc833d). Commit messages say 'Fixes #ISSUE' until the issue number exists. Each new test fails on 1aa9c57 (checked Dec 26). Both are in the engine core and need no exchange keys.
 
 - max-position-contract-multiplier: MEDIUM. The per-instrument position cap counts contracts, not base units, so on a contract worth 10 units an order 5x the cap gets through, and on a 0.01-unit contract a small order is refused.
-- unrealized-newer-trade: LOW. With no quotes, unrealized P&L uses the last bar close even when a newer trade has printed. Same function as #3692's PR, so one may need a small rebase.
+- unrealized-newer-trade: LOW. With no quotes, unrealized P&L uses the last bar close even when a newer trade has printed. Same function as #3692's PR; the two branches merge cleanly.
 
 ---
 
