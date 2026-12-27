@@ -291,6 +291,47 @@ public class OrderPolicyMarginTests
         Assert.Equal(Quantity.Parse(budget), order.Quantity);
     }
 
+    [Theory]
+    // OKX's USDC-margined BTC-USD_UM: quoted in USD, settled and collateralised in USDC, priced 1:1 against it the
+    // way its margin and fees already are. 100,000 USDC of equity puts a 10% cap, or a cap written in USDC, at
+    // 10,000: 0.1 BTC at 50,000 (5,000) fits, 1 BTC (50,000) is five times over it.
+    [InlineData("percent", "0.100", true)]
+    [InlineData("percent", "1.000", false)]
+    [InlineData("amount", "0.100", true)]
+    [InlineData("amount", "1.000", false)]
+    public void Exposure_cap_binds_on_a_linear_contract_settled_outside_its_quote(string kind, string quantity, bool approved)
+    {
+        CryptoPerpetual instrument = new(new InstrumentSpec
+        {
+            Id = new MarketKey(new Symbol("BTC-USD_UM-SWAP"), TestIds.Binance),
+            AssetClass = AssetClass.Crypto,
+            InstrumentClass = InstrumentClass.Swap,
+            QuoteCurrency = Currencies.USD,
+            BaseCurrency = Currencies.BTC,
+            SettlementCurrency = Currencies.USDC,
+            PricePrecision = 2,
+            SizePrecision = 3,
+            PriceIncrement = new Price(0.01m, 2),
+            SizeIncrement = new Quantity(0.001m, 3),
+            MarginInit = 0.05m,
+            MarginMaint = 0.025m,
+        });
+        RiskLimit cap = kind == "percent" ? RiskLimit.PercentOfEquity(10m) : RiskLimit.Of(new Money(10_000m, Currencies.USDC));
+        RiskHarness h = new(new OrderPolicyConfig { Limits = new RiskLimits { MaxExposure = cap } });
+        h.Cache.AddInstrument(instrument);
+        MarginAccount account = new(TestEvents.MarginState(TestIds.BinanceAccount, (Currencies.USDC, 100_000m, 0m)));
+        account.SetDefaultLeverage(10m);
+        h.Cache.AddAccount(account);
+
+        h.Submit(TestOrders.Limit("A", instrument.Id, OrderSide.Buy, quantity, "50000.00"));
+
+        Assert.True(approved == (h.Forwarded.Count == 1), $"{quantity} BTC against a {cap} cap: forwarded {h.Forwarded.Count}, denied [{string.Join("; ", h.Denied.Select(d => d.Reason))}]");
+        if (!approved)
+        {
+            Assert.StartsWith("EXPOSURE_LIMIT", Assert.Single(h.Denied).Reason, StringComparison.Ordinal);
+        }
+    }
+
     private static CryptoPerpetual Inverse(bool faceLimits = false) => new(new InstrumentSpec
     {
         Id = TestIds.BtcPerp,

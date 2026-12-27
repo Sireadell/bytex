@@ -1258,7 +1258,7 @@ public sealed class OrderPolicy : Component
         if (_limits.MaxExposure is { } exposureLimit)
         {
             Currency currency = instrument.CostCurrency;
-            if (exposureLimit.In(currency, mark.Equity(currency)) is { } allowed)
+            if ((exposureLimit.In(currency, mark.Equity(currency)) ?? InSettlementUnits(exposureLimit, instrument, mark)) is { } allowed)
             {
                 decimal carried = Amount(_portfolio.NetExposures(venue), currency)
                     + (pending?.Exposure(currency) ?? 0m)
@@ -1272,6 +1272,23 @@ public sealed class OrderPolicy : Component
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// The exposure limit for a linear contract quoted in one currency and settled in another, such as a USD-quoted
+    /// contract margined in USDC: its collateral, and so its equity and any cap written against it, are in the
+    /// settlement currency, while its notional is in the quote. Margin and fees already read the two 1:1, so the cap
+    /// is read the same way rather than not at all.
+    /// </summary>
+    private static Money? InSettlementUnits(RiskLimit limit, Instrument instrument, PeriodMark mark)
+    {
+        Currency settlement = instrument.SettlementCurrency;
+        if (instrument.IsInverse || settlement.Equals(instrument.CostCurrency))
+        {
+            return null;
+        }
+
+        return limit.In(settlement, mark.Equity(settlement)) is { } allowed ? new Money(allowed.Amount, instrument.CostCurrency) : null;
     }
 
     /// <summary>
