@@ -135,9 +135,11 @@ internal static class WarmupPlan
         }
 
         long lastClose = now.Value / interval * interval;
-        if (firstLive is { } live && live.CandleSeries == candleSeries)
+        if (firstLive is { } live)
         {
-            lastClose = Math.Min(lastClose, live.EventTime.Value - interval);
+            // Every bar type's bar that closes with the waiting live bar, or after it, is live too and on its way:
+            // asked for as history it would be replayed as a warm-up bar and its live copy dropped as already seen.
+            lastClose = Math.Min(lastClose, (live.EventTime.Value - 1) / interval * interval);
         }
 
         return new UnixNanos(Math.Max(0, lastClose - 1_000_000L));

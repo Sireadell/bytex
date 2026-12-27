@@ -244,6 +244,25 @@ public sealed class WarmupAndSnapshotTests
         Assert.Equal(firstLive.EventTime, strategy.Warmup[0].Last);
     }
 
+    [Fact]
+    public void A_live_bar_of_another_bar_type_keeps_the_bar_closing_with_it_out_of_the_history_request()
+    {
+        // Two-minute primary, one-minute secondary: both close at minute ten. The one-minute bar arrives first and the
+        // request goes out with it. The two-minute candle that opened at minute eight closes with it and is on its way
+        // live; asked for as history it is replayed as a warm-up bar, and its live copy is then dropped as already seen.
+        CandleSeries primary = new(_instrument.Id, new SamplingRule(2, SamplingMethod.Minute, PriceType.Last));
+        UnixNanos close = new(10 * UnixNanos.NanosPerMinute);
+        Bar live = Bars(1)[0] with { CandleSeries = _candleSeries, EventTime = close, CreatedTime = close };
+        System.Reflection.MethodInfo requestEnd = typeof(DocumentStrategy).Assembly
+            .GetType("Bytex.Documents.Runtime.WarmupPlan", throwOnError: true)!
+            .GetMethod("RequestEnd")!;
+
+        UnixNanos end = (UnixNanos)requestEnd.Invoke(null, [primary, close.AddNanos(500_000_000L), live])!;
+
+        // Venues read the end against a candle's open time: the last candle wanted opens at minute six.
+        Assert.Equal(new UnixNanos(8 * UnixNanos.NanosPerMinute - 1_000_000L), end);
+    }
+
     [Theory]
     [InlineData(SamplingMethod.Tick)]
     [InlineData(SamplingMethod.Volume)]
