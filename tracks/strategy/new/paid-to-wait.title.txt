@@ -1,0 +1,1 @@
+feat(community): add sireadell-paid-to-wait, a trend rule that waits in a dated future instead of selling the coin, with pre-registered Binance results

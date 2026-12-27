@@ -1,0 +1,1 @@
+feat(community): add sireadell-there-and-back, a coin basket kept half in dollars with a proved floor, with pre-registered Binance results
