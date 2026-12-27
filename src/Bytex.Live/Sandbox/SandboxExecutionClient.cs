@@ -450,7 +450,13 @@ public sealed partial class SandboxExecutionClient : ExecutionClientBase, IMatch
 
     private bool RegisterInstrument(Instrument instrument)
     {
-        if (_exchange.Instruments.ContainsKey(instrument.Id)) { return false; }
+        if (_exchange.Instruments.TryGetValue(instrument.Id, out Instrument? known))
+        {
+            // Published again, possibly with a new tick, lot, fee or margin: the venue takes the new definition and
+            // keeps the orders resting on the market.
+            if (!ReferenceEquals(known, instrument)) { _exchange.Redefine(instrument); }
+            return false;
+        }
         _exchange.AddInstrument(instrument);
         return true;
     }

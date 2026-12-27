@@ -47,7 +47,7 @@ internal interface IMatchingEngineHost
 /// </summary>
 internal sealed class OrderMatchingEngine
 {
-    private readonly Instrument _instrument;
+    private Instrument _instrument;
     private readonly IMatchingEngineHost _host;
     private readonly FillModel _fillModel;
     private readonly BarExecutionMode _barMode;
@@ -156,6 +156,21 @@ internal sealed class OrderMatchingEngine
     private readonly bool _hedging;
 
     public MarketKey MarketKey => _instrument.Id;
+
+    /// <summary>
+    /// Takes a new definition of the same instrument (tick, lot, fees, margin) without disturbing the orders working
+    /// on it: the venue changed what it trades, not what is resting there.
+    /// </summary>
+    internal void Redefine(Instrument instrument)
+    {
+        ArgumentNullException.ThrowIfNull(instrument);
+        if (instrument.Id != _instrument.Id)
+        {
+            throw new ArgumentException($"Instrument {instrument.Id} is not {_instrument.Id}.", nameof(instrument));
+        }
+
+        _instrument = instrument;
+    }
 
     public decimal? BestBid => _bid;
 

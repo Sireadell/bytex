@@ -266,6 +266,23 @@ public sealed partial class SimulatedExchange : IMatchingEngineHost
     }
 
     /// <summary>
+    /// Replaces the definition of an instrument the venue already trades, keeping its matching engine and the orders
+    /// working there. Fills, fees and margin from here on use the new definition.
+    /// </summary>
+    internal void Redefine(Instrument instrument)
+    {
+        ArgumentNullException.ThrowIfNull(instrument);
+        if (!_instruments.ContainsKey(instrument.Id) || !_engines.TryGetValue(instrument.Id, out OrderMatchingEngine? engine))
+        {
+            AddInstrument(instrument);
+            return;
+        }
+
+        _instruments[instrument.Id] = instrument;
+        engine.Redefine(instrument);
+    }
+
+    /// <summary>
     /// Emits the initial account state so the portfolio knows the starting balances.
     /// </summary>
     public void InitializeAccount()

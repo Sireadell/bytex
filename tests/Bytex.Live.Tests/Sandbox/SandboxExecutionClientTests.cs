@@ -589,6 +589,47 @@ public sealed class SandboxExecutionClientTests
         Assert.Single(h.Strategy.OrderEvents.OfType<OrderFilled>());
     }
 
+    [Fact]
+    public async Task A_republished_instrument_with_a_new_fee_rate_is_the_one_a_later_fill_is_charged_by()
+    {
+        using Harness h = new();
+        await h.ConnectAsync();
+        h.Quote(29_999.00m, 30_000.00m, 1);
+        LimitOrder resting = h.Strategy.Orders.Limit(h.Instrument.Id, OrderSide.Buy, h.Instrument.MakeQuantity(0.5m), h.Instrument.MakePrice(29_000.00m));
+        h.Strategy.Submit(resting);
+
+        // The venue's definition changes: the taker fee goes from 0 to 0.1%. The data engine puts it in the cache and
+        // publishes it, so everything on the node prices fills with it from here on.
+        CurrencyPair redefined = new(new InstrumentSpec
+        {
+            Id = h.Instrument.Id,
+            RawSymbol = h.Instrument.RawSymbol,
+            AssetClass = AssetClass.Crypto,
+            InstrumentClass = InstrumentClass.Spot,
+            QuoteCurrency = Currencies.USDT,
+            BaseCurrency = Currencies.BTC,
+            SettlementCurrency = Currencies.USDT,
+            PricePrecision = 2,
+            SizePrecision = 5,
+            PriceIncrement = new Price(0.01m, 2),
+            SizeIncrement = new Quantity(0.00001m, 5),
+            MakerFee = 0.001m,
+            TakerFee = 0.001m,
+        });
+        h.TradingRuntime.MarketDataService.OnInstrument(redefined);
+        Assert.Same(redefined, h.TradingRuntime.Cache.Instrument(h.Instrument.Id));
+
+        MarketOrder order = h.Strategy.Orders.Market(h.Instrument.Id, OrderSide.Buy, h.Instrument.MakeQuantity(1m));
+        h.Strategy.Submit(order);
+
+        // 1 BTC at the 30,000 ask with a 0.1% taker fee: 30 USDT commission, 100,000 - 30,000 - 30 = 69,970 USDT.
+        OrderFilled fill = Assert.Single(h.Strategy.OrderEvents.OfType<OrderFilled>());
+        Assert.Equal(30m, fill.Commission.Amount);
+        Assert.Equal(69_970m, h.Total(Currencies.USDT));
+        Assert.Equal(1, h.Client.Exchange.OpenOrderCount);
+        Assert.Equal(OrderStatus.Accepted, resting.Status);
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
