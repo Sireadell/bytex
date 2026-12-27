@@ -12,6 +12,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Held, not to post: cache-queue-upsize (own #2237 twin), ema-cross-close-in-flight, restored-entry-cancel-exits (#782 restart variant), atr-tiny-ranges, custom DataType topic.
 
 - Dec 27 evening, NEXT-D27-BUGS.md: sireadell-tier-account-position (not posted).
+- Dec 27 evening, NEXT-D27D-BUGS.md: sireadell-sizing-max-notional, sireadell-flatten-worked-order (not posted). Held: sireadell-exposure-settlement-units (#779 pattern).
 - Dec 27 evening, NEXT-D27C-BUGS.md: sireadell-cap-instrument-per-strategy, sireadell-paper-connect-on-loop, sireadell-example-range-wired-bars (not posted).
 
 ## Rules (from the user)
@@ -113,3 +114,4 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Weak leads: backtest BookType never read (design, 22 tests rely on depth walk), document Fees never applied, loss-limit Flatten single close above MaxQuantity (near #924/#1103), level.swing pulses on faster series, Kraken open_orders qty, KuCoin isActive stops, Bybit spot cancel orderFilter after trigger.
 - Ranking Dec 27 by issues filed: newgodev 482, slx202 377, astrorehan 303, Sireadell 278.
 - Dec 27 third wave: found 3 (NEXT-D27C-BUGS.md). Clean: validator vs runtime param specs (scripted, all match), error-path partial state in Core/Backtest/Live, strategy scoping elsewhere. Leads for later: StopAsync/AbandonStartAsync disconnect off the loop and start-up reconciliation reading the paper engine off the loop (siblings of paper-connect-on-loop), NodeBase.Affordable uses strategy position not account net, act.dca negative safety price (denied, low impact), example.oncePerSession midnight bar (repeats #857/#2468).
+- Dec 27 wave 4: found 2 + 1 held (NEXT-D27D-BUGS.md). Clean: instrument expiry/settlement (not implemented at all: missing feature, not filed), options premium, InstrumentStatus, funding (#3096 still unfixed), two-venue backtests (only weak id-collision leads), multi-currency (Cache.ExchangeRate quote-to-quote, BNB fees close to #1844).
