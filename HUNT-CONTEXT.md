@@ -11,6 +11,8 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Dec 23, 27 bugs from the main task thread's rounds 24-43, in this posting order: NEXT-3M-BUGS.md, NEXT-2N-BUGS.md, NEXT-2O-BUGS.md, NEXT-3P-BUGS.md, NEXT-2Q-BUGS.md, NEXT-1R-BUG.md, NEXT-2S-BUGS.md, NEXT-1T-BUG.md, NEXT-2U-BUGS.md, NEXT-2V-BUGS.md, NEXT-1W-BUG.md, NEXT-2X-BUGS.md, NEXT-2Y-BUGS.md, NEXT-1Z-BUG.md, NEXT-1AA-BUG.md. User said "post" Dec 23 05:19Z.
 - Held, not to post: cache-queue-upsize (own #2237 twin), ema-cross-close-in-flight, restored-entry-cancel-exits (#782 restart variant), atr-tiny-ranges, custom DataType topic.
 
+- Dec 27 evening, NEXT-D27-BUGS.md: sireadell-tier-account-position (not posted).
+
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
 - Test first: it must FAIL on main; then the fix; the whole test project stays green. Put the real failure message in the issue.
@@ -103,3 +105,9 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Posted Dec 25: Databento weekend history #5117/#5118, VenueClock offset after a limiter/retry wait #5119/#5120, Bitget spot cancel-replace "failure" #5121/#5122, Gate delivery cancel by text id #5123/#5124, Binance COIN-M algo orders #5355/#5356 (stacked on #3470), Binance depth snapshot weight #5357/#5358, cross-market trigger notional #5359/#5360, Bybit option conditional orders #5361/#5362, catalog bars revisions #5363/#5364, Gate spot market FOK #5365/#5366.
 - Checked clean Dec 24-25: account modes on every venue, instrument lifecycle, cache retention, invariant fuzz of the backtest (9,000 runs), chunked vs single backtests, serializer round trips (75 types), Postgres/S3 stores, Hyperliquid execution, Binance spot, Bybit spot, Bitget futures triggers / OKX algos / Gate futures price orders (not implemented, refused locally).
 - Split from Dec 25: the hunt run from Claude Duet covers EXCHANGE ADAPTERS (src/Bytex.Adapters.*). A Claude Code hunt should stay in the non-adapter projects (Core, Backtest, Live outside adapters, Documents, Indicators, Data, Persistence, Cli) so the two never file the same bug.
+
+## Dec 27 evening (Claude Duet thread, 10 helpers)
+- Found 1: tiered margin tier counted from the ordering strategy's own positions only (NEXT-D27-BUGS.md).
+- Came back clean or already filed: Binance USD-M/COIN-M futures, Bybit linear/inverse, OKX derivatives/positions/fees, Kraken and KuCoin futures (exhausted), cross-adapter fix twins, every config option (ManageExternalOrders is in #5809), Portfolio/Position accounting (3,000-sequence fuzz clean), paper vs backtest venue (same engine), Documents nodes (hedging position ids #3821, restart histories #1035-1037), OrderPolicy/emulation/TWAP.
+- Weak leads: backtest BookType never read (design, 22 tests rely on depth walk), document Fees never applied, loss-limit Flatten single close above MaxQuantity (near #924/#1103), level.swing pulses on faster series, Kraken open_orders qty, KuCoin isActive stops, Bybit spot cancel orderFilter after trigger.
+- Ranking Dec 27 by issues filed: newgodev 482, slx202 377, astrorehan 303, Sireadell 278.
