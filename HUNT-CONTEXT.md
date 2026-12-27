@@ -12,6 +12,7 @@ Goal: find NEW, real bugs in https://github.com/BYTEX-TRADE/bytex (C#/.NET 10) f
 - Held, not to post: cache-queue-upsize (own #2237 twin), ema-cross-close-in-flight, restored-entry-cancel-exits (#782 restart variant), atr-tiny-ranges, custom DataType topic.
 
 - Dec 27 evening, NEXT-D27-BUGS.md: sireadell-tier-account-position (not posted).
+- Dec 27 evening, NEXT-D27C-BUGS.md: sireadell-cap-instrument-per-strategy, sireadell-paper-connect-on-loop, sireadell-example-range-wired-bars (not posted).
 
 ## Rules (from the user)
 - Work from the latest upstream main. Follow CONTRIBUTING.md: one change per PR, deterministic tests (no sleeps, no wall clock, use test clocks/fakes), InvariantCulture, no double for money, any new public member needs an api/*.txt surface update (prefer internal/private).
@@ -111,3 +112,4 @@ Use `git diff a0e400c 1aa9c57 -- <file>` and hunt only in new/changed code (half
 - Came back clean or already filed: Binance USD-M/COIN-M futures, Bybit linear/inverse, OKX derivatives/positions/fees, Kraken and KuCoin futures (exhausted), cross-adapter fix twins, every config option (ManageExternalOrders is in #5809), Portfolio/Position accounting (3,000-sequence fuzz clean), paper vs backtest venue (same engine), Documents nodes (hedging position ids #3821, restart histories #1035-1037), OrderPolicy/emulation/TWAP.
 - Weak leads: backtest BookType never read (design, 22 tests rely on depth walk), document Fees never applied, loss-limit Flatten single close above MaxQuantity (near #924/#1103), level.swing pulses on faster series, Kraken open_orders qty, KuCoin isActive stops, Bybit spot cancel orderFilter after trigger.
 - Ranking Dec 27 by issues filed: newgodev 482, slx202 377, astrorehan 303, Sireadell 278.
+- Dec 27 third wave: found 3 (NEXT-D27C-BUGS.md). Clean: validator vs runtime param specs (scripted, all match), error-path partial state in Core/Backtest/Live, strategy scoping elsewhere. Leads for later: StopAsync/AbandonStartAsync disconnect off the loop and start-up reconciliation reading the paper engine off the loop (siblings of paper-connect-on-loop), NodeBase.Affordable uses strategy position not account net, act.dca negative safety price (denied, low impact), example.oncePerSession midnight bar (repeats #857/#2468).
