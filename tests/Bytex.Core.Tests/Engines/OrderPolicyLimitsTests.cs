@@ -210,6 +210,22 @@ public class OrderPolicyLimitsTests
     }
 
     [Fact]
+    public void A_percentage_limit_counts_an_asset_the_account_held_before_its_price_arrived()
+    {
+        // The account holds 10,000 USDT and 10 BTC. The engine starts before any price is known, as a node or a
+        // backtest does; then BTC is quoted at 50,000, so the account is worth 510,000 and half of it is 255,000.
+        // An order for 7,500 is far inside that. Marked without the BTC, the limit was 5,000 for the whole period.
+        RiskHarness h = Harness(new OrderPolicyConfig { Limits = new RiskLimits { MaxExposure = RiskLimit.PercentOfEquity(50m) } });
+        h.Engine.Start();
+        Price50k(h);
+
+        h.Submit(TestOrders.Limit("O-1", TestIds.BtcUsdt, OrderSide.Buy, "0.150", "50000.00"));
+
+        Assert.Empty(h.Denied);
+        Assert.Single(h.Forwarded);
+    }
+
+    [Fact]
     public void An_engine_told_of_no_limits_has_none()
     {
         RiskHarness h = Harness(new OrderPolicyConfig());

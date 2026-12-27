@@ -1397,8 +1397,15 @@ public sealed class OrderPolicy : Component
         return mark;
     }
 
-    private Money AccountEquity(Account account, Currency currency, Money balance)
+    private Money AccountEquity(Account account, Currency currency, Money balance) => AccountEquity(account, currency, balance, out _);
+
+    /// <summary>
+    /// What the account is worth in <paramref name="currency"/>. <paramref name="unpriced"/> counts the assets it holds
+    /// that could not be valued because no price converts them yet; they are left out of the figure.
+    /// </summary>
+    private Money AccountEquity(Account account, Currency currency, Money balance, out int unpriced)
     {
+        unpriced = 0;
         decimal amount = balance.Amount;
         if (account is MarginAccount)
         {
@@ -1408,9 +1415,18 @@ public sealed class OrderPolicy : Component
         {
             foreach (var (asset, held) in account.Balances)
             {
-                if (asset != currency && held.Total.Amount != 0m && _cache.ExchangeRate(asset, currency) is > 0m and { } rate)
+                if (asset == currency || held.Total.Amount == 0m)
+                {
+                    continue;
+                }
+
+                if (_cache.ExchangeRate(asset, currency) is > 0m and { } rate)
                 {
                     amount += held.Total.Amount * rate;
+                }
+                else
+                {
+                    unpriced++;
                 }
             }
         }
@@ -1434,6 +1450,9 @@ public sealed class OrderPolicy : Component
         private readonly IReadOnlyDictionary<Currency, Money> _unrealized;
         private readonly Dictionary<Currency, Money> _equity = new();
 
+        // Currencies whose opening equity left out assets that had no price yet, and how many it left out.
+        private readonly Dictionary<Currency, int> _unpriced = new();
+
         public PeriodMark(
             long period,
             IReadOnlyDictionary<Currency, Money> realized,
@@ -1451,12 +1470,22 @@ public sealed class OrderPolicy : Component
                 return;
             }
 
-            // An account and its individual currencies can arrive after the first order of the period.
+            // An account and its individual currencies can arrive after the first order of the period, and so can the
+            // prices that value what it holds: a period marked before them is marked again once more of them are known.
             foreach ((Currency currency, AccountBalance balance) in account.Balances)
             {
-                if (!_equity.ContainsKey(currency))
+                bool marked = _equity.ContainsKey(currency);
+                int missing = _unpriced.GetValueOrDefault(currency);
+                if (marked && missing == 0)
                 {
-                    _equity[currency] = policy.AccountEquity(account, currency, balance.Total);
+                    continue;
+                }
+
+                Money equity = policy.AccountEquity(account, currency, balance.Total, out int unpriced);
+                if (!marked || unpriced < missing)
+                {
+                    _equity[currency] = equity;
+                    _unpriced[currency] = unpriced;
                 }
             }
         }
