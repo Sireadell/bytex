@@ -152,6 +152,26 @@ public sealed class BarSessionTests
         Assert.Empty(sim.Fills(order));
     }
 
+    [Fact]
+    public void A_volume_signal_bar_never_replays_a_low_before_entry()
+    {
+        using SimHarness sim = SimHarness.Spot();
+        Order? order = null;
+        sim.Bar(60_000, 100m, 101m, 90m, 100m)
+            .Bar(120_000, 100m, 101m, 99m, 100m)
+            .At(150_000, s => order = s.Submit(s.Orders.Limit(sim.Id, OrderSide.Buy, sim.Qty(1m), sim.Px(95m))))
+            .Bar(180_000, 100m, 101m, 99m, 100m);
+        // A volume bar that opened in minute 1 and closed at 180 s: its low is the dip the minute bars already walked.
+        sim.Engine.AddData([Scripted.Bar(sim.Instrument, 180_000, 100m, 101m, 90m, 100m) with
+        {
+            CandleSeries = new CandleSeries(sim.Id, new SamplingRule(3_000, SamplingMethod.Volume, PriceType.Last)),
+        }]);
+
+        sim.Run();
+        Assert.Equal(OrderStatus.Accepted, order!.Status);
+        Assert.Empty(sim.Fills(order));
+    }
+
     [Theory]
     [InlineData(BarExecutionMode.HighFirst)]
     [InlineData(BarExecutionMode.LowFirst)]

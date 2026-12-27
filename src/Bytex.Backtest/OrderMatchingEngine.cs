@@ -310,6 +310,12 @@ internal sealed class OrderMatchingEngine
 
             _finestBar = length;
         }
+        else if (_finestBar is not null)
+        {
+            // A tick, volume or value bar beside a time series covers the same stretch of time again, from an open the
+            // time bars have already walked past, so only the time series is matched once there is one.
+            return;
+        }
 
         _now = bar.EventTime;
         _barBudget = _fillSizing == FillSizing.AvailableSize && _barVolumeShare is { } share
