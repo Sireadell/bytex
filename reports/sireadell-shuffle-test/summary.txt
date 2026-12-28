@@ -1,0 +1,9 @@
+Backtest sireadell-shuffle-test (BACKTESTER-001)
+  Period:      2020-01-01T04:00:00.0000000Z -> 2026-01-01T00:00:00.0000000Z
+  Iterations:  13151 in 21.353s
+  Orders:      165   Positions: 66 (closed 66, open 0)
+  Win rate:    48.5 %   Winners: 32   Losers: 34   Avg duration: 4.22:40:00
+  [USDT] start 100,000.00  end 134,179.97036694  pnl 34,179.97036694 (34.18%)  realized 34,179.97036694  unrealized 0.00  fees 3,032.65829506
+           max drawdown 7,605.51407986 (5.36%)  sharpe 0.97  sortino 2.05  profit factor 2.46  expectancy 517.88
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00

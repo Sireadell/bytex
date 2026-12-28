@@ -1,0 +1,9 @@
+Backtest sireadell-drawdown-floor (BACKTESTER-001)
+  Period:      2025-01-01T00:01:00.0000000Z -> 2025-01-04T11:20:00.0000000Z
+  Iterations:  5000 in 1.149s
+  Orders:      6   Positions: 1 (closed 0, open 1)
+  Win rate:    0.0 %   Winners: 0   Losers: 0   Avg duration: 00:00:00
+  [USDT] start 100,000.00  end 64,134.43876637  pnl 5,644.92950046 (5.64%)  realized 208.40349445  unrealized 5,436.52600601  fees 44.17852631
+           max drawdown 991.43733611 (0.99%)  sharpe 12.44  sortino 135.90  profit factor 0.00  expectancy 0.00
+  [BTC] start 0.00  end 0.721619  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00

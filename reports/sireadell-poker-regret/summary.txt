@@ -1,0 +1,11 @@
+Backtest sireadell-poker-regret (BACKTESTER-001)
+  Period:      2018-01-01T01:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  156048 in 3.363s
+  Orders:      209   Positions: 75 (closed 73, open 2)
+  Win rate:    38.4 %   Winners: 28   Losers: 45   Avg duration: 65.22:51:23.6328767
+  [USDT] start 100,000.00  end 135,126.24315447  pnl 140,616.92316467 (140.62%)  realized 168,814.29911007  unrealized -28,197.3759454  fees 7,068.89223083
+           max drawdown 244,118.93318197 (51.06%)  sharpe 0.39  sortino 0.54  profit factor 1.47  expectancy 2,314.36
+  [BTC] start 0.00  end 0.58672  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
+  [ETH] start 0.00  end 42.3387  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00

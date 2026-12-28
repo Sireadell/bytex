@@ -1,0 +1,7 @@
+Backtest sireadell-three-times-hindsight-off-AlwaysOn (BACKTESTER-001)
+  Period:      2020-01-01T01:00:00.0000000Z -> 2021-02-04T00:00:00.0000000Z
+  Iterations:  40800 in 3.316s
+  Orders:      16   Positions: 4 (closed 0, open 4)
+  Win rate:    0.0 %   Winners: 0   Losers: 0   Avg duration: 00:00:00
+  [USDT] start 100,000.00  end 101,228.4278581  pnl 1,228.6538181 (1.23%)  realized 1,228.4278581  unrealized 0.22596  fees 82.1056101
+           max drawdown 356.25577636 (0.36%)  sharpe 5.17  sortino 11.00  profit factor 0.00  expectancy 0.00

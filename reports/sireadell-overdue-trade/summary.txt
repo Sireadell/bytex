@@ -1,0 +1,9 @@
+Backtest sireadell-overdue-trade (BACKTESTER-001)
+  Period:      2018-01-01T01:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  78024 in 2.820s
+  Orders:      550   Positions: 166 (closed 166, open 0)
+  Win rate:    43.4 %   Winners: 72   Losers: 94   Avg duration: 8.07:55:39.7590361
+  [USDT] start 100,000.00  end 108,912.58529954  pnl 8,912.58529954 (8.91%)  realized 8,912.58529954  unrealized 0.00  fees 8,675.64579746
+           max drawdown 35,345.69114054 (28.42%)  sharpe 0.12  sortino 0.18  profit factor 1.05  expectancy 53.69
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00

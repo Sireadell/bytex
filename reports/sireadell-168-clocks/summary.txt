@@ -1,0 +1,9 @@
+Backtest sireadell-168-clocks (BACKTESTER-001)
+  Period:      2018-01-01T01:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  78024 in 5.339s
+  Orders:      2873   Positions: 43 (closed 43, open 0)
+  Win rate:    27.9 %   Winners: 12   Losers: 31   Avg duration: 46.19:57:12.5581395
+  [USDT] start 100,000.00  end 877,083.59285707  pnl 777,083.59285707 (777.08%)  realized 777,083.59285707  unrealized 0.00  fees 32,327.80488243
+           max drawdown 344,921.90523437 (49.57%)  sharpe 0.70  sortino 1.07  profit factor 2.01  expectancy 18,071.71
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00

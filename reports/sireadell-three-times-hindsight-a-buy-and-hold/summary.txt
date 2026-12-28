@@ -1,0 +1,7 @@
+Backtest sireadell-three-times-hindsight-a-buy-and-hold (BACKTESTER-001)
+  Period:      2020-03-01T00:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  628585 in 15.444s
+  Orders:      5   Positions: 5 (closed 0, open 5)
+  Win rate:    0.0 %   Winners: 0   Losers: 0   Avg duration: 00:00:00
+  [USDT] start 100,000.00  end 99,929.88179157  pnl 637,326.34843757 (637.33%)  realized -70.11820843  unrealized 637,396.466646  fees 70.11820843
+           max drawdown 1,299,305.55347 (76.72%)  sharpe 0.65  sortino 0.94  profit factor 0.00  expectancy 0.00

@@ -1,0 +1,7 @@
+Backtest sireadell-three-times-hindsight-a-limit (BACKTESTER-001)
+  Period:      2020-03-01T00:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  628585 in 12.661s
+  Orders:      387   Positions: 94 (closed 86, open 8)
+  Win rate:    50.0 %   Winners: 43   Losers: 43   Avg duration: 201.13:34:53.0232558
+  [USDT] start 100,000.00  end 174,429.83037883  pnl 74,424.83406883 (74.42%)  realized 74,429.83037883  unrealized -4.99631  fees 3,709.82055243
+           max drawdown 2,334.68599377 (1.67%)  sharpe 5.53  sortino 18.82  profit factor 1.00  expectancy -36.70

@@ -1,0 +1,2 @@
+PositionId,StrategyId,MarketKey,EntrySide,Side,Quantity,PeakQuantity,AvgPxOpen,AvgPxClose,RealizedPnl,UnrealizedPnl,RealizedReturn,TsOpened,TsClosed,Duration,ExitReason
+bx-market:v2/SIM/BTCUSDT-DrawdownFloor-001,DrawdownFloor-001,bx-market:v2/SIM/BTCUSDT,Long,Long,0.721619,0.800154,49990.32,53206.491398230088495575221239,208.40349445 USDT,5436.52600601 USDT,0.0052100932865223717767247058,2025-01-01T00:02:00.0000000Z,,,

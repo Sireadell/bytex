@@ -1,0 +1,9 @@
+Backtest sireadell-basel-traffic-light (BACKTESTER-001)
+  Period:      2017-08-18T00:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  3393 in 1.918s
+  Orders:      88   Positions: 2 (closed 1, open 1)
+  Win rate:    100.0 %   Winners: 1   Losers: 0   Avg duration: 628.00:00:00
+  [USDT] start 100,000.00  end 196,250.11127234  pnl 234,429.50831434 (234.43%)  realized 211,626.63697559  unrealized 22,802.87133875  fees 754.71712416
+           max drawdown 110,725.50778322 (36.45%)  sharpe 0.61  sortino 0.91  profit factor inf  expectancy 11,460.57
+  [BTC] start 0.00  end 2.31795  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00

@@ -1,0 +1,9 @@
+Backtest sireadell-rent-clock (BACKTESTER-001)
+  Period:      2022-01-01T00:00:00.0000000Z -> 2026-12-01T00:00:00.0000000Z
+  Iterations:  43080 in 4.103s
+  Orders:      269   Positions: 94 (closed 94, open 0)
+  Win rate:    31.9 %   Winners: 30   Losers: 64   Avg duration: 4.10:37:01.2765957
+  [USDT] start 100,000.00  end 114,960.27933323  pnl 14,960.27933323 (14.96%)  realized 14,960.27933323  unrealized 0.00  fees 2,421.95961907
+           max drawdown 4,743.58918354 (4.19%)  sharpe 0.72  sortino 1.34  profit factor 1.90  expectancy 159.15
+  [BTC] start 0.00  end 0.00  pnl 0.00 (0.00%)  realized 0.00  unrealized 0.00  fees 0.00
+           max drawdown 0.00 (0.00%)  sharpe 0.00  sortino 0.00  profit factor 0.00  expectancy 0.00
