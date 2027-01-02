@@ -1,0 +1,1 @@
+feat(community): add sireadell-closed-on-sunday, buying a currency on Sunday only when it got cheaper, with pre-registered Binance results

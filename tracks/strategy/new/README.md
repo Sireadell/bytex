@@ -7,3 +7,4 @@ or amend them: the PR text links to the first commit as proof that the rules cam
 | --- | --- | --- | --- |
 | `sireadell-paid-to-wait` | c08b800 | `paid-to-wait.title.txt` | `paid-to-wait.body.md` |
 | `sireadell-there-and-back` | 667ea58 | `there-and-back.title.txt` | `there-and-back.body.md` |
+| `sireadell-closed-on-sunday` (on upstream 3019939) | cd7827a | `closed-on-sunday.title.txt` | `closed-on-sunday.body.md` |
