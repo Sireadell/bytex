@@ -1,0 +1,1 @@
+Hyperliquid stops connecting when a leverage call gets no usable answer

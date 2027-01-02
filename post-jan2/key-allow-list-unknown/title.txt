@@ -1,0 +1,1 @@
+verify-keys reports a Gate or Bitget key with no IP allow list field as unrestricted

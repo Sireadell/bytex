@@ -1,0 +1,1 @@
+Use the China DNS suffix for default S3 endpoints in cn- regions

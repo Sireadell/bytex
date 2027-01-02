@@ -1,0 +1,1 @@
+Sign S3 requests with the punycode host name that is sent

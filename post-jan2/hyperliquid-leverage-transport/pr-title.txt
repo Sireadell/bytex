@@ -1,0 +1,1 @@
+fix(hyperliquid): keep connecting when a leverage call gets no usable answer

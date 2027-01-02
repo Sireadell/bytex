@@ -1,0 +1,1 @@
+S3 requests to an international domain endpoint are signed for a host name that is never sent

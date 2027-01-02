@@ -1,0 +1,1 @@
+S3ObjectStore builds a default endpoint that does not exist for the China regions

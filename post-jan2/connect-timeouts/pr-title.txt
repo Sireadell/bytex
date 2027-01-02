@@ -1,0 +1,1 @@
+Keep connecting when a leverage or account state request times out

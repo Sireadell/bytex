@@ -1,0 +1,1 @@
+Bybit order history leaves out cancelled, rejected and deactivated orders
