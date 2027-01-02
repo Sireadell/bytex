@@ -1268,10 +1268,18 @@ public sealed class BitgetExecutionClient : ExecutionClientBase
             return [];
         }
 
+        // Read before the request, so a position opened while the answer is on its way is not taken for a closed one.
+        MarketKey[] held = [.. Services.Cache.PositionsOpen(Venue, marketKey)
+            .Where(position => position.AccountId == AccountId)
+            .Select(position => position.MarketKey)
+            .Distinct()];
+
         JsonElement data = await _http.GetSignedAsync(FuturesPositionsPath, _http.Query(), ct).ConfigureAwait(false);
         List<PositionStatusReport> reports = [];
+        bool complete = data.ValueKind == JsonValueKind.Array;
         foreach (JsonElement p in Items(data))
         {
+            complete &= p.Has("symbol");
             Instrument? instrument = Find(_http.ToMarketKey(p.Str("symbol")));
             if (instrument is null || (marketKey is { } wanted && instrument.Id != wanted))
             {
@@ -1295,6 +1303,20 @@ public sealed class BitgetExecutionClient : ExecutionClientBase
                 Guid.NewGuid(),
                 null,
                 average > 0m ? average : null));
+        }
+
+        if (complete)
+        {
+            // The venue lists current positions only, so one it closed is missing rather than listed at zero.
+            HashSet<MarketKey> reported = [.. reports.Select(report => report.MarketKey)];
+            foreach (MarketKey key in held)
+            {
+                if (!reported.Contains(key) && Find(key) is { } instrument)
+                {
+                    reports.Add(new PositionStatusReport(AccountId, key, PositionSide.Flat, instrument.MakeQuantity(0m),
+                        Clock.Timestamp, Clock.Timestamp, Guid.NewGuid(), null, null));
+                }
+            }
         }
 
         return reports;

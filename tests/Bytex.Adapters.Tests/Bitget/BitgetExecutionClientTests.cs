@@ -1182,6 +1182,54 @@ public sealed partial class BitgetExecutionClientTests
     }
 
     [Fact]
+    public async Task A_held_position_the_venue_no_longer_lists_is_reported_flat()
+    {
+        await using Rig rig = await HoldingAsync();
+        rig.Routes.On("GET", FuturesPositions, BitgetPayloads.Envelope("[]"));
+
+        PositionStatusReport flat = Assert.Single(
+            await rig.Client.GeneratePositionStatusReportsAsync(null, null, null, CancellationToken.None));
+
+        Assert.Equal((rig.Instrument, PositionSide.Flat, 0m), (flat.MarketKey, flat.PositionSide, flat.Quantity.Value));
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("null")]
+    [InlineData("""[{"holdSide":"long","total":"0.1"}]""")]
+    public async Task An_unreadable_position_list_closes_nothing(string data)
+    {
+        await using Rig rig = await HoldingAsync();
+        rig.Routes.On("GET", FuturesPositions, BitgetPayloads.Envelope(data));
+
+        Assert.Empty(await rig.Client.GeneratePositionStatusReportsAsync(null, null, null, CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task A_held_position_the_venue_still_lists_is_reported_once()
+    {
+        await using Rig rig = await HoldingAsync();
+        rig.Routes.On("GET", FuturesPositions, BitgetPayloads.Envelope("""
+            [{"symbol":"BTCUSDT","holdSide":"long","total":"0.1","openPriceAvg":"50000","uTime":"1790358274900"}]
+            """));
+
+        PositionStatusReport held = Assert.Single(
+            await rig.Client.GeneratePositionStatusReportsAsync(null, null, null, CancellationToken.None));
+
+        Assert.Equal(PositionSide.Long, held.PositionSide);
+    }
+
+    private static async Task<Rig> HoldingAsync()
+    {
+        Rig rig = await new Rig(BitgetProductType.UsdtFutures).ConnectAsync();
+        Order order = rig.Orders.Limit(rig.Instrument, OrderSide.Buy, rig.Qty(1m), rig.At(50000m));
+        TrackedOrders.PartFill(order, rig.Client.AccountId, rig.Definition, 0.1m);
+        rig.TradingRuntime.TradingRuntime.Cache.AddPosition(new Core.Model.Positions.Position(
+            rig.Definition, (OrderFilled)order.LastEvent with { PositionId = new PositionId("held") }));
+        return rig;
+    }
+
+    [Fact]
     public async Task A_spot_account_reports_no_positions_because_it_holds_none()
     {
         await using Rig rig = await new Rig().ConnectAsync();
