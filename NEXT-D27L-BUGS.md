@@ -1,5 +1,7 @@
 # 3 more ByteX bugs ready to post (round D27l, on Engine 1.0.1)
 
+Jan 2 update: upstream main is now Engine 1.0.2 (3019939). paper-checkpoint-start-retry and held-trailing-release-basis were rebased onto it and their tests still fail on 1.0.2 main without the fix. warmup-end-tied-live-bar is FIXED in 1.0.2: do not post it (held).
+
 Each fix is on its own branch in your fork, cut from BYTEX-TRADE/bytex main 1aa9c57 (Engine 1.0.1). Commit messages say 'Fixes #ISSUE' until the issue number exists. Nothing has been posted upstream. Every test was checked to fail on 1aa9c57 on Dec 27, and each whole test project passes with the fix. Duplicate search (all upstream issue/PR titles plus GitHub search, 3+ keyword sets each) was clean on Dec 27.
 
 Posting order: paper-checkpoint-start-retry, held-trailing-release-basis, warmup-end-tied-live-bar. paper-checkpoint-start-retry: name #543 as related (same guard on the config Restore path). held-trailing-release-basis: post after held-take-profit-bar-move (NEXT-D27K) and name it and #2123 as related; both touch OrderMatchingEngine.SubmitOrder, so rebase if they conflict. warmup-end-tied-live-bar: name #5615 and #648 as related; the test calls the internal RequestEnd through reflection because the backtest data client compares request ends with receipt time, say so in the PR.
