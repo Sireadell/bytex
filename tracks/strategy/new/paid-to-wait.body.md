@@ -17,11 +17,12 @@ Adds `examples/community/sireadell-paid-to-wait/`: a compiled C# strategy that h
 - **The gain is about a deposit rate.** Had the waiting USDT earned 4 % a year, the lead would be about 1 % for BTC and 5 % for ETH over the whole period. In development it was close to nothing.
 - **The trend rule is ordinary and brings the large drawdown.** Late trend signals, run as controls, were paid about as well or better: the premium pays whoever waits.
 - **`result.json` counts in coins.** While the account stands still in dollars and bitcoin rises, it shows a fall (48 % for BTC, 54 % for ETH at the worst). The tool prints the dollar curve and shows that both agree.
+- **One future came late.** Binance added the March 2027 futures to its archive after this run. With them the account ends at +56.3 % instead of +57.4 %, and all six marks are still met. Both runs are in the folder.
 - **Few bets.** 8 of the 30 futures were held for 50 days or more and earned 5,297 dollars. The 20 shorter ones lost 282 together.
 
 The centre of the README is a table of every future sold: dollars on the ticket, dollars delivered, the gap, and how much of it is fees, coins not covered, and premium left behind by leaving early. The four tickets held to the switch came in 0.05 % below the promise on average.
 
-**Honest context.** 2020 to 2023 was used to design the rule. 2024 to November 2026 was run once after the rules were pushed: [frozen commit](https://github.com/Sireadell/bytex/tree/fbafa7fafff4a16ca83ac3aed29a3eab3ab20b00/examples/community/sireadell-paid-to-wait). Before that I had read the published summaries of #3763 and #3386, which say that premiums were small in 2025 and 2026, so I was not blind to their level. Selling a future against coins is a known practice. Three changes in the tool's reporting after the results are in `CHANGES.md`. None touches a mark or a BTC or ETH figure.
+**Honest context.** 2020 to 2023 was used to design the rule. 2024 to November 2026 was run once after the rules were pushed: [frozen commit](https://github.com/Sireadell/bytex/tree/fbafa7fafff4a16ca83ac3aed29a3eab3ab20b00/examples/community/sireadell-paid-to-wait). Before that I had read the published summaries of #3763 and #3386, which say that premiums were small in 2025 and 2026, so I was not blind to their level. Selling a future against coins is a known practice. Later changes to the tool are in `CHANGES.md`. None touches the rule, the judged run or a mark.
 
 ### Reproduce
 
@@ -37,7 +38,7 @@ dotnet run --project $E/tool -c Release -- check --catalog $D/catalog --result r
 dotnet run --project $E/tool -c Release -- tickets --catalog $D/catalog --result reports/sireadell-paid-to-wait/result.json
 ```
 
-Figures in `result.json`: 132 fills, no liquidation, a total profit of 0.15617392 BTC on 1 BTC and of 19.98379757 ETH on 18.53 ETH. The data is 388 monthly files checked against Binance's published SHA-256. `check` shares no code with the strategy and agrees with the Engine at all 25,560 hours of each coin. The controls and seven thinner coins are in the README, with their outputs in `evidence/results/`. `sample` makes offline data for a run without a network.
+Figures in `result.json`: 132 fills, no liquidation, a total profit of 0.15617392 BTC on 1 BTC and of 19.98379757 ETH on 18.53 ETH. The data is 388 monthly files checked against Binance's published SHA-256. `check` shares no code with the strategy and agrees with the Engine at all 25,560 hours of each coin. The controls and seven thinner coins are in the README, with their outputs in `evidence/results/`. `sample` makes offline data for a run without a network. The judged run gives the same `result.json` on `main` at `3019939` (1.0.3), run times aside.
 
 ## Tests
 

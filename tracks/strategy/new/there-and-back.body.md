@@ -43,7 +43,7 @@ dotnet run --project examples/community/sireadell-there-and-back/tool -c Release
 
 Figures in `result.json`: 155 fills, `totalPnl` 1,907.99846666 USDT on 100,000 (final value 101,908.00), `maxDrawdownPercent` 37.50. `endingBalance` counts only the dollars, not the coins. The data is 1,323 small monthly files, each checked against Binance's published SHA-256. If `data.binance.vision` cannot be reached, add `--base https://s3-ap-northeast-1.amazonaws.com/data.binance.vision`, Binance's own storage behind it.
 
-`check` works the run out again without the strategy's code or the Engine's accounts: the same 155 fills, and the same account on all 1,066 days. It also compares the floor with the ten pools on every day. The random baskets, marks, controls and an offline sample are in the README. In a fresh clone all its commands together took under three minutes and gave the same figures (with `--base`; I could not reach the official address from that machine).
+`check` works the run out again without the strategy's code or the Engine's accounts: the same 155 fills, and the same account on all 1,066 days. It also compares the floor with the ten pools on every day. The submitted run gives the same `result.json` on `main` at `3019939` (1.0.3), run times aside. The random baskets, marks, controls and an offline sample are in the README. In a fresh clone all its commands together took under three minutes and gave the same figures (with `--base`; I could not reach the official address from that machine).
 
 ## Tests
 
