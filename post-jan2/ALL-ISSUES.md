@@ -1,4 +1,4 @@
-# Six bugs to post, in this order
+# Seven bugs to post, in this order
 
 ## 1. S3 requests to an international domain endpoint are signed for a host name that is never sent
 
@@ -140,4 +140,29 @@ This is in the account state step of Binance, Bitget, Bybit, Gate, Hyperliquid, 
 `An_account_state_request_that_times_out_does_not_abort_the_connect` (a theory over those 10 clients) in `AccountStateTimeoutTests`, and `A_leverage_request_that_times_out_does_not_abort_the_connect` for Binance, Bitget, Bybit, Gate, Kraken and OKX, plus `A_margin_bracket_request_that_times_out_does_not_lose_the_instrument_list`. The handler throws `TaskCanceledException("synthetic transport timeout")` while the connect's own token is not cancelled. On main all 17 cases fail with that exception. The tests that cancel the connect itself pass before and after the fix.
 
 Related but different: #3696 (a cancel request that times out) and #2458 (venue family lookup that times out).
+
+## 7. Binance futures returns no trades for a history request of an hour or more
+
+Branch: Sireadell:sireadell-binance-futures-trade-window (1ce51c9), one commit on upstream main 3019939.
+PR title: fix(binance): split futures trade windows of an hour or more
+
+On Binance USD-M and COIN-M futures, `aggTrades` refuses a request whose `startTime` and `endTime` are an hour or more apart. The USD-M and COIN-M docs for Compressed/Aggregate Trades List both say the time between them "must be less than 1 hour". Spot has no such rule.
+
+`BinanceDataClient` sends the requested start and end as they are (`src/Bytex.Adapters.Binance/BinanceDataClient.cs:826` on main 3019939). So on a futures account with `UseAggTrades`, asking for the trades of the past three hours, or any window of an hour or more, returns an error and no trades.
+
+**Expected**: the trades in the window, read in spans the venue accepts.
+**Actual**: the request fails with the venue's refusal.
+
+## Test
+
+Theory `A_trade_window_of_an_hour_or_more_is_asked_for_in_spans_the_venue_accepts` in `BinanceRecordedTests` serves `aggTrades` with the venue's rule (futures refuse a span of an hour or more, spot accepts any span) and asks for a three hour window. On main the three futures cases fail, and the spot case passes:
+
+```text
+(type: UsdMFutures, limit: null, expected: 4, requests: 3)
+(type: CoinMFutures, limit: null, expected: 4, requests: 3)
+(type: UsdMFutures, limit: 2, expected: 2, requests: 1)
+Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   "window of one hour or more refused"
+```
 

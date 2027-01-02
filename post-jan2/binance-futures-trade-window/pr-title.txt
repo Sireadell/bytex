@@ -1,0 +1,1 @@
+fix(binance): split futures trade windows of an hour or more

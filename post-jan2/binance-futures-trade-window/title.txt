@@ -1,0 +1,1 @@
+Binance futures returns no trades for a history request of an hour or more
